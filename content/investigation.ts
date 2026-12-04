@@ -1,5 +1,5 @@
-// Set when the article is published. While empty, the page shows the [ARTICLE LINK] placeholder.
-export const launchDeskArticleUrl = ""
+// Published X Article for the launch desk investigation.
+export const launchDeskArticleUrl = "https://x.com/rugburn_tm/status/2128889812308357446"
 
 export const launchDesk = {
   label: "Published investigation",
