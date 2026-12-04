@@ -13,14 +13,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work/rugburn" },
   openGraph: {
     title: "Rugburn · Behavioral risk infrastructure",
-    description: "Attribution, evidence, and uncertainty in a production forensic intelligence system.",
+    description: "Funding-path tracing, evidence, and uncertainty in a production forensic intelligence system.",
   },
 }
 
 const architecture = [
   { label: "Intake", detail: "Dashboard, API, MCP, bots" },
   { label: "Evidence", detail: "RPC, provider, and market facts" },
-  { label: "Attribution", detail: "Creator, funding, and operator context" },
+  { label: "Funding trace", detail: "Creator and funding-path context" },
   { label: "Assessment", detail: "Evidence, confidence, and explicit limits" },
   { label: "Persistence", detail: "Postgres records and calibration data" },
   { label: "Surfaces", detail: "Reports, alerts, agents, and public records" },
@@ -35,16 +35,16 @@ export default function RugburnCaseStudy() {
         status="Live product"
         title="Rugburn"
         headline="Disposable addresses and tokens can change. Operator behavior leaves patterns."
-        summary="Rugburn is risk infrastructure for inspecting token structure, operator relationships, funding topology, holder concentration, liquidity movement, and historical outcomes before a person or autonomous system acts."
+        summary="Rugburn is risk infrastructure for inspecting token structure, funding relationships, funding topology, holder concentration, liquidity movement, and historical outcomes before a person or autonomous system acts."
         ownership="Solo product direction, architecture, Go worker, frontend, data systems, risk doctrine, API/MCP, bot surfaces, and operations."
         liveUrl="https://rugburn.io"
       />
 
       <div className="case-evidence-grid">
-        <EvidenceMetric value="32K+" label="Forensic scans" detail="Live corpus, rounded down" />
-        <EvidenceMetric value="15K" label="Deployer cohort" detail="Current bounded working set" />
-        <EvidenceMetric value="GO + TS" label="Production system" detail="Worker through product interface" />
-        <EvidenceMetric value="API · MCP · BOTS" label="Access surfaces" detail="Human and agent workflows" />
+        <EvidenceMetric value="31,638" label="Forensic scans" detail="Production corpus" />
+        <EvidenceMetric value="2,479" label="Deployer profiles" detail="Behavior and funding history per deployer" />
+        <EvidenceMetric value="723" label="Mapped deployer edges" detail="Funding relationships with provenance" />
+        <EvidenceMetric value="2,866" label="Alerts raised" detail="Delivered through API, MCP and bots" />
       </div>
 
       <CaseStudySection index="01" title="The first model was too structural." eyebrow="Context / failure">
@@ -58,7 +58,7 @@ export default function RugburnCaseStudy() {
       </CaseStudySection>
 
       <CaseStudySection index="02" title="The reframe: follow behavior, not costume." eyebrow="System thesis">
-        <p className="case-lede">On Solana, a launchpad, program account, fee payer, authority, and true operator can be different entities. The hard problem is attribution.</p>
+        <p className="case-lede">On Solana, a launchpad, program account, fee payer, authority, and funding source can be different entities. The hard problem is telling them apart from evidence.</p>
         <div className="decision-list">
           <div><span>01</span><strong>Resolve the subject</strong><p>Separate program infrastructure from the human-controlled identity the evidence actually supports.</p></div>
           <div><span>02</span><strong>Preserve provenance</strong><p>Keep provider facts, on-chain evidence, and inferred relationships distinguishable.</p></div>
@@ -91,7 +91,7 @@ export default function RugburnCaseStudy() {
               { label: "Evidence edge", value: "Funding relation", detail: "A relationship carries provenance and confidence, not visual coincidence.", tone: "positive" },
               { label: "Boundary", value: "Shared rail excluded", detail: "Known exchange and provider infrastructure is contextualized.", tone: "warning" },
             ]}
-            note="Atlas proves the attribution decision: relationship edges are qualified before they become operator evidence."
+            note="Atlas proves the evidence decision: relationship edges are qualified before they are treated as evidence."
           />
           <ProductEvidenceFrame
             label="Source-backed surface / Augury"
@@ -107,14 +107,14 @@ export default function RugburnCaseStudy() {
         </div>
       </CaseStudySection>
 
-      <CaseStudySection index="04" title="Attribution is where the system earns trust." eyebrow="Key decisions">
+      <CaseStudySection index="04" title="Evidence is where the system earns trust." eyebrow="Key decisions">
         <div className="two-column-list">
           <article><span>Launchpad ambiguity</span><h3>Infrastructure can look like an operator.</h3><p>Known programs and shared services must be excluded or contextualized before they contaminate deployer history.</p></article>
           <article><span>Burner rotation</span><h3>The visible wallet may be disposable.</h3><p>Funding relationships and repeated behavior matter because the address that pressed the button may never appear again.</p></article>
           <article><span>False clustering</span><h3>Shared rails are not automatic coordination.</h3><p>Exchange and provider infrastructure can connect unrelated users. Edges need evidence and confidence, not a visual coincidence.</p></article>
           <article><span>Provider failure</span><h3>Unknown must remain unknown.</h3><p>Missing history, immature market data, or a timed-out provider should degrade the claim instead of laundering uncertainty into safety.</p></article>
         </div>
-        <SystemNote code="ATTR-02" title="Wrong data is quieter than no data.">
+        <SystemNote code="EVID-02" title="Wrong data is quieter than no data.">
           <p>A visible degraded state creates friction, but a fabricated zero creates false certainty. The system prefers a bounded non-answer over a clean lie.</p>
         </SystemNote>
       </CaseStudySection>

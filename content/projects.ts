@@ -39,11 +39,11 @@ export const flagshipProjects: readonly Project[] = [
     problem:
       "Token structure changes quickly, while the operator relationships behind risky activity are harder to erase.",
     thesis:
-      "Behavioral risk infrastructure that turns attribution, funding topology, market evidence, and uncertainty into an inspectable decision surface.",
+      "Behavioral risk infrastructure that turns funding-path tracing, market evidence, and uncertainty into an inspectable decision surface.",
     ownership: "Solo product, architecture, Go worker, frontend, data, API/MCP, bots, and operations.",
     proof: [
-      "32K+ scan corpus; 15K current deployer cohort records",
-      "Attribution, funding topology, Atlas, and public Augury records",
+      "31,638 scans; 2,479 deployer profiles; 723 mapped deployer edges; 2,866 alerts",
+      "Funding-path tracing, Atlas, and public Augury records",
       "Dashboard, API, MCP, Telegram, and Discord surfaces",
     ],
     technologies: ["Go", "Next.js", "PostgreSQL", "Solana", "MCP"],

@@ -1,11 +1,11 @@
 export const profile = {
   name: "Victor Nwachukwu",
   mark: "STORM",
-  role: "Software Engineer & Product Designer",
-  statement: "I build high-trust systems under uncertainty.",
+  role: "On-Chain Investigator & Software Engineer",
+  statement: "I investigate on-chain activity and build the systems that keep the evidence.",
   description:
-    "I work across backend infrastructure, behavioral intelligence, financial systems, and product UX, turning noisy data, constraints, and failure modes into decisions people can act on.",
-  availability: "Available for select remote engineering and product systems roles",
+    "I trace funding paths on Solana, check every figure against a second data source, and publish each case with its evidence and its limits. I also build the backend, data and product systems behind it.",
+  availability: "Available for remote on-chain investigation and engineering roles",
   location: "Port Harcourt, Nigeria · Remote / global",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "storm@beyndtech.com",
   resume: "/Victor_Nwachukwu_Software_Engineer.pdf",
@@ -27,9 +27,8 @@ export const navigation = [
   { label: "About", href: "/about" },
 ] as const
 export const evidence = [
-  // Rounded down from live production aggregates verified on 2026-08-26.
-  { value: "32K+", label: "Forensic scans" },
-  { value: "15K", label: "Current deployer cohort records" },
-  { value: "GO + TS", label: "Worker to product interface" },
-  { value: "API · MCP · BOTS", label: "Human and agent surfaces" },
+  { value: "31,638", label: "Forensic scans" },
+  { value: "2,479", label: "Deployer profiles" },
+  { value: "723", label: "Mapped deployer edges" },
+  { value: "2,866", label: "Alerts raised" },
 ] as const

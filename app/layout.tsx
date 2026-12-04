@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next"
-import { Crimson_Pro, Geist, Geist_Mono } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import SiteFooter from "@/components/site/SiteFooter"
 import SiteHeader from "@/components/site/SiteHeader"
 import { profile } from "@/content/profile"
@@ -8,16 +8,15 @@ import "./globals.css"
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
-const crimson = Crimson_Pro({ subsets: ["latin"], variable: "--font-serif", display: "swap", weight: ["400", "600"] })
 const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Storm / Victor Nwachukwu · Software Engineer & Product Designer",
+    default: "Storm / Victor Nwachukwu · On-Chain Investigator & Software Engineer",
     template: "%s · Storm",
   },
-  description: "Victor Nwachukwu builds high-trust systems across backend infrastructure, behavioral intelligence, financial systems, and product UX.",
+  description: "Victor Nwachukwu investigates Solana funding paths and builds the backend and data systems behind the evidence.",
   applicationName: "Storm Portfolio",
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,
@@ -27,14 +26,14 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     title: "Storm / Victor Nwachukwu",
-    description: "Software Engineer & Product Designer building high-trust systems under uncertainty.",
+    description: "On-chain investigator and software engineer. Funding-path tracing, evidence and uncertainty on Solana.",
     siteName: "Storm Portfolio",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Storm / Victor Nwachukwu, Software Engineer and Product Designer" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Storm / Victor Nwachukwu, On-Chain Investigator and Software Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Storm / Victor Nwachukwu",
-    description: "Software Engineer & Product Designer building high-trust systems under uncertainty.",
+    description: "On-chain investigator and software engineer. Funding-path tracing, evidence and uncertainty on Solana.",
     images: ["/opengraph-image"],
   },
 }
@@ -42,14 +41,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "light dark",
+  colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#171513" },
-    { media: "(prefers-color-scheme: light)", color: "#eee9df" },
+    { color: "#121315" },
   ],
 }
 
-const themeScript = `(function(){try{var saved=localStorage.getItem("storm-theme");var theme=saved==="dark"?"dark":"light";document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(_){document.documentElement.dataset.theme="light";document.documentElement.style.colorScheme="light";}})();`
+const themeScript = `(function(){try{var saved=localStorage.getItem("storm-theme");var theme=saved==="light"?"light":"dark";document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(_){document.documentElement.dataset.theme="dark";document.documentElement.style.colorScheme="dark";}})();`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const personJsonLd = {
@@ -65,7 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   }
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${crimson.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
