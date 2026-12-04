@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import ArrowIcon from "@/components/site/ArrowIcon"
 import CaseStudyHero from "@/components/work/CaseStudyHero"
 import CaseStudySection from "@/components/work/CaseStudySection"
 import EvidenceMetric from "@/components/work/EvidenceMetric"
@@ -57,9 +58,9 @@ export default function SeametryCaseStudy() {
           <p>The Hall is not audited or deployed to mainnet; there is no live Alloy secondary market. Legal review, security audit, issuer integrations and liquidity partnerships remain next steps.</p>
         </div>
         <div className="inline-actions">
-          <a className="primary-button" href="https://seametry.xyz" target="_blank" rel="noreferrer">Explore product ↗</a>
-          <a className="secondary-button" href="https://github.com/BeyndtechArc/Seametry" target="_blank" rel="noreferrer">Inspect source ↗</a>
-          <a className="secondary-button" href="https://github.com/BeyndtechArc/Seametry/blob/main/shared/evidence/hall-demo/transcript-devnet.json" target="_blank" rel="noreferrer">Devnet evidence ↗</a>
+          <a className="primary-button" href="https://seametry.xyz" target="_blank" rel="noreferrer">Explore product <ArrowIcon /></a>
+          <a className="secondary-button" href="https://github.com/BeyndtechArc/Seametry" target="_blank" rel="noreferrer">Inspect source <ArrowIcon /></a>
+          <a className="secondary-button" href="https://github.com/BeyndtechArc/Seametry/blob/main/shared/evidence/hall-demo/transcript-devnet.json" target="_blank" rel="noreferrer">Devnet evidence <ArrowIcon /></a>
         </div>
       </CaseStudySection>
       <CaseStudyNext label="Next / 02" title="Rugburn" href="/work/rugburn" />

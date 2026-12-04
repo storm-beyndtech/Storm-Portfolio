@@ -25,7 +25,7 @@ export default function OpenGraphImage() {
             STORM <span style={{ width: 8, height: 8, background: "#c45f3f" }} />
           </div>
           <div style={{ display: "flex", fontSize: 16, letterSpacing: "0.12em", color: "#817a71", textTransform: "uppercase" }}>
-            Software engineer · Product designer
+            On-chain investigator · Software engineer
           </div>
         </div>
 

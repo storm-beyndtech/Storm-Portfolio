@@ -1,5 +1,6 @@
 import ContactSection from "@/components/home/ContactSection"
 import EvidenceRail from "@/components/home/EvidenceRail"
+import Investigation from "@/components/home/Investigation"
 import HeroPanel from "@/components/home/HeroPanel"
 import Principles from "@/components/home/Principles"
 import Range from "@/components/home/Range"
@@ -13,8 +14,8 @@ export default function Home() {
     <main id="main-content">
       <section className="hero section-shell" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">Software engineer · Product designer</p>
-          <h1 id="hero-title">Building high-trust systems under uncertainty.</h1>
+          <p className="eyebrow hero-eyebrow">On-chain investigation · Software engineering</p>
+          <h1 id="hero-title">On-chain investigation and engineering.</h1>
           <p className="hero-description">{profile.description}</p>
           <div className="hero-actions">
             <a className="primary-button" href="#work">See proof of work <ArrowIcon direction="down" /></a>
@@ -29,6 +30,7 @@ export default function Home() {
       </section>
 
       <div className="section-shell"><EvidenceRail /></div>
+      <Investigation />
       <SelectedWork />
       <aside className="literary-interruption" aria-label="Editorial note">
         <p>What cannot be known should still have a shape.</p>

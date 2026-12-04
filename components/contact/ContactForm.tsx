@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react"
 import { contactIntents } from "@/content/contact"
+import { profile } from "@/content/profile"
 import ArrowIcon from "@/components/site/ArrowIcon"
 
 type ContactFormProps = {
@@ -85,6 +86,9 @@ export default function ContactForm({ initialIntent, initialMessage = "" }: Cont
         </button>
         <p className={`form-status form-status-${status.state}`} aria-live="polite">
           {status.message || "Delivered directly to Victor. No mailing list."}
+          {status.state === "error" && (
+            <> <a className="form-fallback" href={`mailto:${profile.email}`}>Email {profile.email}</a></>
+          )}
         </p>
       </div>
     </form>
