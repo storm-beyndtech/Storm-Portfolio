@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react"
 import { contactIntents } from "@/content/contact"
 import { profile } from "@/content/profile"
-import ArrowIcon from "@/components/site/ArrowIcon"
+import { NextIcon } from "@/components/archive/Icons"
 
 type ContactFormProps = {
   initialIntent: string
@@ -82,7 +82,7 @@ export default function ContactForm({ initialIntent, initialMessage = "" }: Cont
       </label>
       <div className="form-submit-row">
         <button className="primary-button" type="submit" disabled={status.state === "sending"}>
-          {status.state === "sending" ? "Sending…" : "Send message"} <ArrowIcon />
+          {status.state === "sending" ? "Sending…" : "Send message"} <NextIcon />
         </button>
         <p className={`form-status form-status-${status.state}`} aria-live="polite">
           {status.message || "Delivered directly to Victor. No mailing list."}

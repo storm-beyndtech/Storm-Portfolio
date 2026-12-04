@@ -2,9 +2,8 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
-import { FiMenu, FiX } from "react-icons/fi"
-import { navigation, profile } from "@/content/profile"
-import ArrowIcon from "@/components/site/ArrowIcon"
+import { navigation } from "@/content/profile"
+import { cv } from "@/content/archive"
 
 export default function MobileNavigation() {
   const [open, setOpen] = useState(false)
@@ -18,33 +17,26 @@ export default function MobileNavigation() {
   }, [])
 
   return (
-    <div className="mobile-navigation">
+    <div className="ar-mobile-nav">
       <button
         type="button"
-        className="menu-button"
+        className="ar-menu-button"
         aria-expanded={open}
-        aria-controls="mobile-menu"
+        aria-controls="ar-mobile-menu"
         onClick={() => setOpen((value) => !value)}
       >
-        <span>{open ? "Close" : "Menu"}</span>
-        <span className="menu-glyph" aria-hidden="true">{open ? <FiX /> : <FiMenu />}</span>
+        {open ? "Close" : "Menu"}
       </button>
       {open ? (
-        <div id="mobile-menu" className="mobile-menu">
-          <nav aria-label="Mobile navigation">
-            {navigation.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
-              </Link>
-            ))}
-            <a href={profile.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
-              Résumé <ArrowIcon />
-            </a>
-            <Link className="mobile-contact" href="/contact?intent=role" onClick={() => setOpen(false)}>
-              Contact
+        <nav id="ar-mobile-menu" className="ar-mobile-menu" aria-label="Mobile navigation">
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              {item.label}
             </Link>
-          </nav>
-        </div>
+          ))}
+          <a href={cv.engineering.href} download onClick={() => setOpen(false)}>{cv.engineering.label}</a>
+          <a href={cv.investigation.href} download onClick={() => setOpen(false)}>{cv.investigation.label}</a>
+        </nav>
       ) : null}
     </div>
   )
