@@ -50,7 +50,7 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
               poster={item.poster}
               aria-label={item.title}
             >

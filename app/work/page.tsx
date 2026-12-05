@@ -1,77 +1,57 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import ArrowIcon from "@/components/site/ArrowIcon"
-import { archiveProjects, earlyProjects, flagshipProjects } from "@/content/projects"
+import { NextIcon } from "@/components/archive/Icons"
+import { workIndex } from "@/content/case-studies"
 
 export const metadata: Metadata = {
   title: "Selected work",
-  description: "Selected systems and product work by Victor Nwachukwu across behavioral intelligence, financial infrastructure, and social product systems.",
+  description:
+    "Selected systems and product work by Victor Nwachukwu: on-chain investigation, tokenized financial infrastructure, social product systems and earlier source-audited products.",
   alternates: { canonical: "/work" },
 }
+
 export default function WorkPage() {
   return (
-    <main id="main-content" className="page-shell work-page">
-      <header className="page-intro">
-        <p className="eyebrow">Work / index</p>
-        <h1>Systems built to make the next decision better.</h1>
-        <p>Flagship case studies lead. Earlier product work remains available as range, not as equal-weight proof.</p>
+    <main id="main-content" className="ar-main wk-page">
+      <header className="ar-section wk-hero">
+        <div className="wk-hero-inner">
+          <p className="ar-mono ar-muted">Work / index</p>
+          <h1 className="wk-title">Selected systems.</h1>
+          <p className="wk-standfirst">
+            Four flagships in production or active build, three earlier products retained as range. Every claim is
+            tied to published figures or behaviour verified in the source.
+          </p>
+        </div>
       </header>
 
-      <section className="work-index" aria-labelledby="flagship-index-title">
-        <div className="work-tier-heading">
-          <p className="eyebrow">Flagship / deep case studies</p>
-          <h2 id="flagship-index-title">Production systems and active product work.</h2>
+      <section className="ar-section wk-list" aria-labelledby="wk-list-title">
+        <div className="wk-list-head">
+          <p className="ar-mono ar-muted" id="wk-list-title">Case studies / 01–A3</p>
+          <p className="ar-mono ar-muted">Deep dives and source audits</p>
         </div>
-        {flagshipProjects.map((project) => (
-          <article key={project.id}>
-            <span>{project.index}</span>
-            <div>
-              <p>{project.category} · {project.status}</p>
-              <h2>{project.displayName}</h2>
-            </div>
-            <p>{project.thesis}</p>
-            <Link href={project.href} aria-label={`Read ${project.name} case study`}>Open case study <ArrowIcon /></Link>
-          </article>
-        ))}
+        <ol>
+          {workIndex.map((project) => (
+            <li key={project.href}>
+              <Link href={project.href}>
+                <span className="ar-mono wk-index">{project.index}</span>
+                <strong className="wk-name">{project.name}</strong>
+                <span className="wk-line">{project.line}</span>
+                <span className="ar-mono wk-meta">{project.kind} · {project.status}</span>
+                <NextIcon />
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      <section className="archive-index" id="archive" aria-labelledby="archive-title">
-        <div className="section-heading compact-heading">
-          <div>
-            <p className="eyebrow">Selected archive / short case studies</p>
-            <h2 id="archive-title">Earlier systems, source-audited.</h2>
-          </div>
-          <p>Retained for breadth. Claims stay modest and are tied to behavior verified in the corresponding source repositories.</p>
-        </div>
-        <div className="archive-table">
-          {archiveProjects.map((project, index) => (
-            <Link id={project.id} key={project.id} href={project.href}>
-              <span>0{index + 1}</span>
-              <strong>{project.name}</strong>
-              <small>{project.type}</small>
-              <p>{project.summary} <ArrowIcon /></p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="archive-index early-index" aria-labelledby="early-title">
-        <div className="section-heading compact-heading">
-          <div>
-            <p className="eyebrow">Early exploration</p>
-            <h2 id="early-title">Concept work, kept in context.</h2>
-          </div>
-          <p>Useful as a record of range, not presented as current production proof.</p>
-        </div>
-        <div className="archive-table archive-table-muted">
-          {earlyProjects.map((project, index) => (
-            <div id={project.id} key={project.id}>
-              <span>0{index + 1}</span>
-              <strong>{project.name}</strong>
-              <small>{project.type}</small>
-              <p>{project.summary}</p>
-            </div>
-          ))}
+      <section className="ar-section wk-early" aria-labelledby="wk-early-title">
+        <div className="wk-early-inner" id="bleenk">
+          <p className="ar-mono ar-muted" id="wk-early-title">Early exploration</p>
+          <h2>Bleenk</h2>
+          <p>
+            An earlier exploration of legible transaction state and payment trust, kept in context as a record of
+            range rather than current production proof.
+          </p>
         </div>
       </section>
     </main>
