@@ -112,14 +112,10 @@ export default function Systems() {
           </dl>
         </div>
         <div className="ar-grid ar-captures">
-<figure className="ar-capture ar-capture-main ar-seametry-lead">
+          <figure className="ar-capture ar-capture-main ar-seametry-lead">
             <AutoVideo
               className="ar-capture-media"
-              src="/media/seametry-hall.mp4"
-              webm="/media/seametry-hall.webm"
-              poster="/media/seametry-hall-poster.webp"
-              width={1280}
-              height={720}
+              clip="seametry-hall"
               label="Seametry homepage: Open AP ETFs, with the Hall drawn in 3D"
             />
             <figcaption className="ar-mono">seametry.xyz homepage, dark theme. Screen recording, 12s loop.</figcaption>

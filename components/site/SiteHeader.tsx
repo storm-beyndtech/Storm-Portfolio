@@ -6,7 +6,7 @@ export default function SiteHeader() {
   return (
     <header className="ar-header">
       <div className="ar-header-inner">
-        <Link className="ar-mark" href="/" aria-label="Storm, Victor Nwachukwu: home">
+        <Link className="ar-mark" href="/">
           <span>{profile.mark}</span>
           <span className="ar-mark-sep" aria-hidden="true">/</span>
           <span className="ar-mark-name">{profile.name.toUpperCase()}</span>

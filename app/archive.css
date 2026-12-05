@@ -318,7 +318,7 @@ body { background: var(--ar-bg); color: var(--ar-fg); }
   margin: 0 auto 1rem;
 }
 .ar-reel-bar p { margin: 0; }
-.ar-reel-controls { display: flex; align-items: center; gap: 0.5rem; }
+.ar-reel-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 .ar-reel-btn {
   min-width: 3.5rem;
   min-height: 2.75rem;
