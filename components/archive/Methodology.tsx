@@ -13,7 +13,7 @@ const dimensions: ReadonlyArray<{ key: keyof Omit<Entry, "id" | "name" | "proble
 export default function Methodology() {
   return (
     <section className="ar-section" id="method" aria-labelledby="method-title">
-      <SectionHead index="D" title="How the systems are built" id="method-title" />
+      <SectionHead title="How the systems are built" id="method-title" />
       <div className="ar-method">
         {methodology.map((entry) => (
           <article key={entry.id} className="ar-method-entry" aria-labelledby={`method-${entry.id}`}>

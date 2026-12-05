@@ -1,14 +1,15 @@
 import Link from "next/link"
 import { rugburn, seametry } from "@/content/archive"
+import Capture from "./Capture"
+import FullBleed from "./FullBleed"
 import { ExternalIcon, NextIcon } from "./Icons"
 import SectionHead from "./SectionHead"
-import TopologyFigure from "./TopologyFigure"
 import { ControlsDiagram, IssuanceDiagram, RedemptionDiagram } from "./SeametryDiagrams"
 
 export default function Systems() {
   return (
     <section className="ar-section" id="work" aria-labelledby="systems-title">
-      <SectionHead index="B" title="Selected systems" id="systems-title" />
+      <SectionHead title="Selected systems" id="systems-title" />
 
       <article className="ar-system ar-rugburn" aria-labelledby="rugburn-title">
         <div className="ar-grid">
@@ -33,6 +34,29 @@ export default function Systems() {
             </dl>
           </div>
         </div>
+        <div className="ar-grid ar-captures">
+          <Capture
+            className="ar-capture-main"
+            src="/media/rugburn-casefile.webp"
+            alt="Rugburn public casefile page with a risk score and price chart"
+            caption="Public casefile, rugburn.io/containment. Captured 5 Dec 2026."
+            sizes="(min-width: 1024px) 64vw, 100vw"
+          />
+          <div className="ar-capture-stack">
+            <Capture
+              src="/media/rugburn-deployers.webp"
+              alt="Rugburn ranked deployers table"
+              caption="Ranked deployers, rugburn.io/deployers."
+              sizes="(min-width: 1024px) 32vw, 100vw"
+            />
+            <Capture
+              src="/media/rugburn-mcp.webp"
+              alt="Rugburn MCP server documentation page"
+              caption="MCP server docs, rugburn.io/docs/mcp."
+              sizes="(min-width: 1024px) 32vw, 100vw"
+            />
+          </div>
+        </div>
         <div className="ar-grid ar-rugburn-detail">
           <div className="ar-concerns">
             <p className="ar-mono ar-muted">Engineering concerns</p>
@@ -48,12 +72,17 @@ export default function Systems() {
               {rugburn.facts.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
-          <figure className="ar-rugburn-figure">
-            <TopologyFigure />
-            <figcaption className="ar-mono ar-muted">Fig. 1 · How a funding trail is laid out. Illustrative; no wallet here is real.</figcaption>
-          </figure>
         </div>
       </article>
+
+      <FullBleed
+        src="/work/rugburn-reconstruct-the-operation.webp"
+        alt="Rugburn banner: Reconstruct the Operation, with funding lines converging"
+        width={2400}
+        height={1212}
+        label="Brand / campaign visual"
+        caption="Rugburn campaign banner. Brand artwork, not case evidence."
+      />
 
       <article className="ar-system ar-seametry" aria-labelledby="seametry-title">
         <div className="ar-grid">
@@ -77,6 +106,23 @@ export default function Systems() {
             ))}
           </dl>
         </div>
+        <div className="ar-grid ar-captures">
+          <Capture
+            className="ar-capture-main"
+            src="/media/seametry-home.webp"
+            alt="Seametry homepage: Open AP ETFs"
+            caption="seametry.xyz homepage. Captured 5 Dec 2026."
+            sizes="(min-width: 1024px) 64vw, 100vw"
+          />
+          <div className="ar-capture-stack">
+            <Capture
+              src="/media/seametry-basket.webp"
+              alt="Seametry basket page for Defense and Autonomy"
+              caption="A published basket in the Seametry app."
+              sizes="(min-width: 1024px) 32vw, 100vw"
+            />
+          </div>
+        </div>
         <div className="ar-diagrams">
           {[
             { key: "issuance", data: seametry.diagrams.issuance, Diagram: IssuanceDiagram },
@@ -85,7 +131,7 @@ export default function Systems() {
           ].map(({ key, data, Diagram }, i) => (
             <figure key={key} className="ar-diagram">
               <div className="ar-diagram-head">
-                <span className="ar-mono ar-muted">{`S.${i + 1}`}</span>
+                <span className="ar-mono ar-muted">{`S.${i + 1} · diagram`}</span>
                 <span className="ar-mono ar-state">{data.state}</span>
               </div>
               <Diagram />

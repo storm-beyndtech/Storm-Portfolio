@@ -4,7 +4,7 @@ import SectionHead from "./SectionHead"
 export default function Capabilities() {
   return (
     <section className="ar-section" id="capabilities" aria-labelledby="capabilities-title">
-      <SectionHead index="E" title="Capabilities" id="capabilities-title" />
+      <SectionHead title="Capabilities" id="capabilities-title" />
       <dl className="ar-capabilities">
         {capabilities.map((item) => (
           <div key={item.domain}>

@@ -11,8 +11,6 @@ export const cv = {
 export const opening = {
   eyebrow: "Independent engineer & investigator",
   title: "On-chain investigation and engineering.",
-  subline:
-    "I build systems for examining on-chain activity, financial infrastructure and complex digital products.",
   founder: "Founder of Rugburn and Seametry.",
   location: "Port Harcourt, Nigeria",
   reach: "Remote / Global",
@@ -47,7 +45,6 @@ export const rugburn = {
   facts: [
     "53-table PostgreSQL schema with append-only, hash-chained evidence",
     "Helius, Alchemy and Zan RPC failover; Helius webhooks as the hot path, Dune as the batch layer",
-    "v1 scoring model discarded after it scored 0% F1 on its own calibration data",
   ],
 } as const
 
@@ -170,6 +167,7 @@ export const methodology: readonly Methodology[] = [
       "MCP tools include pre_trade_check, monitor_position and screen_wallet.",
     ],
     verification: [
+      "The v1 scoring model was discarded after it scored 0% F1 on its own calibration data.",
       "Behavioral v3.3 model: 100% precision and 78% accuracy on a hand-labeled set of 41 tokens, with a regression test for each misclassification found.",
       "Data staleness is exposed in API responses.",
     ],
@@ -219,7 +217,7 @@ export const capabilities = [
   {
     domain: "Financial infrastructure",
     detail: "Basket construction, issuer controls, redemption mechanics, pre-trade checks",
-    tools: "Anchor (Rust, learning), Chainlink and Stork data, Jupiter routing",
+    tools: "Anchor (Rust), Chainlink and Stork data, Jupiter routing",
   },
   {
     domain: "Data and evidence",

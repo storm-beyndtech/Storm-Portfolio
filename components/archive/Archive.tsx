@@ -7,7 +7,7 @@ export default function Archive() {
   return (
     <section className="ar-section" id="archive" aria-labelledby="archive-title">
       <SectionHead
-        index="F"
+       
         title="Extended archive"
         id="archive-title"
         note="Earlier product, design and engineering work."

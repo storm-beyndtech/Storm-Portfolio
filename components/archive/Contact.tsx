@@ -5,7 +5,7 @@ import SectionHead from "./SectionHead"
 export default function Contact() {
   return (
     <section className="ar-section ar-contact" id="contact" aria-labelledby="contact-title">
-      <SectionHead index="G" title="Contact" id="contact-title" />
+      <SectionHead title="Contact" id="contact-title" />
       <div className="ar-grid">
         <div className="ar-contact-copy">
           <p>

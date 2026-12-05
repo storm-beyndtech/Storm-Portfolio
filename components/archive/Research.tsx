@@ -6,7 +6,7 @@ export default function Research() {
   return (
     <section className="ar-section" id="research" aria-labelledby="research-title">
       <SectionHead
-        index="C"
+       
         title="Published research"
         id="research-title"
         note="X Articles on @rugburn_tm, newest first. Observed on-chain activity, with the evidence and its limits in each piece."
