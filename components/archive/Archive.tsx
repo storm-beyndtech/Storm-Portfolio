@@ -35,6 +35,30 @@ export default function Archive() {
           )
         })}
       </ul>
+      {archive.filter((item) => !thumbs[item.name]).map((item) => (
+        <div key={item.name} className="ar-slim ar-reveal">
+          <Link href={item.href} className="ar-slim-name">{item.name} <NextIcon /></Link>
+          <p className="ar-slim-copy">
+            <span className="ar-muted">{item.type}.</span> {"note" in item ? item.note : null}
+          </p>
+          <div className="ar-tape" role="img" aria-label="Event flow, illustrative: order placed, payment verified, stock reserved, staff notified, admin view updated">
+            <span className="ar-tape-label ar-mono">Event flow, illustrative</span>
+            <span className="ar-tape-window">
+              <span className="ar-tape-track ar-mono" aria-hidden="true">
+                {[0, 1].map((copy) => (
+                  <span key={copy} className="ar-tape-run">
+                    <span>order.placed</span><i>→</i>
+                    <span>payment.verified</span><i>→</i>
+                    <span>stock.reserved</span><i>→</i>
+                    <span>staff.notified</span><i>→</i>
+                    <span>admin.view.updated</span><i>·</i>
+                  </span>
+                ))}
+              </span>
+            </span>
+          </div>
+        </div>
+      ))}
       <div className="ar-experiments">
         <p className="ar-mono ar-muted">Experiments</p>
         <ul>

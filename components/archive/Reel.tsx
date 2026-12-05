@@ -14,7 +14,7 @@ function subscribeReduced(callback: () => void) {
   return () => mq.removeEventListener("change", callback)
 }
 
-// Server render assumes reduced motion, so nothing autoplays before hydration.
+// Server render assumes reduced motion, so slides don't advance before hydration.
 function usePrefersReducedMotion() {
   return useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => true)
 }
@@ -25,7 +25,7 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (active && playing) {
+    if (near && playing) {
       video.play().catch(() => {})
     } else {
       video.pause()
@@ -46,10 +46,11 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
           {item.type === "video" && near ? (
             <video
               ref={videoRef}
+              autoPlay
               muted
               loop
               playsInline
-              preload="none"
+              preload="metadata"
               poster={item.poster}
               aria-label={item.title}
             >
@@ -93,13 +94,20 @@ export default function Reel() {
   // Let the poster paint and the page settle before the first video starts.
   const [settled, setSettled] = useState(false)
   useEffect(() => {
-    const id = window.setTimeout(() => setSettled(true), 2500)
-    return () => window.clearTimeout(id)
+    const done = () => setSettled(true)
+    if (document.readyState === "complete") {
+      const id = window.setTimeout(done, 300)
+      return () => window.clearTimeout(id)
+    }
+    window.addEventListener("load", done, { once: true })
+    return () => window.removeEventListener("load", done)
   }, [])
   const total = reel.length
 
-  // Autoplay is on by default and off under reduced motion, until the user chooses.
-  const playing = choice ?? !reduced
+  // Videos always autoplay (Storm's call). Reduced motion only stops the
+  // slides from advancing on their own.
+  const playing = choice ?? true
+  const advancing = playing && !reduced
 
   const goTo = useCallback(
     (index: number) => {
@@ -151,10 +159,10 @@ export default function Reel() {
   }, [])
 
   useEffect(() => {
-    if (!playing || hold || !visible) return
+    if (!advancing || hold || !visible) return
     const id = window.setTimeout(() => goTo(active + 1), ADVANCE_MS)
     return () => window.clearTimeout(id)
-  }, [active, playing, hold, visible, goTo])
+  }, [active, advancing, hold, visible, goTo])
 
   function onKeyDown(event: React.KeyboardEvent) {
     if (event.key === "ArrowRight") {

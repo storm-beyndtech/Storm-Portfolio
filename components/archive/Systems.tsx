@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { rugburn, seametry } from "@/content/archive"
+import AutoVideo from "./AutoVideo"
 import Capture from "./Capture"
 import FullBleed from "./FullBleed"
 import ShowcaseLoops from "./ShowcaseLoops"
@@ -111,13 +112,18 @@ export default function Systems() {
           </dl>
         </div>
         <div className="ar-grid ar-captures">
-          <Capture
-            className="ar-capture-main"
-            src="/media/seametry-home.webp"
-            alt="Seametry homepage: Open AP ETFs"
-            caption="seametry.xyz homepage. Captured 5 Dec 2026."
-            sizes="(min-width: 1024px) 64vw, 100vw"
-          />
+<figure className="ar-capture ar-capture-main ar-seametry-lead">
+            <AutoVideo
+              className="ar-capture-media"
+              src="/media/seametry-hall.mp4"
+              webm="/media/seametry-hall.webm"
+              poster="/media/seametry-hall-poster.webp"
+              width={1280}
+              height={720}
+              label="Seametry homepage: Open AP ETFs, with the Hall drawn in 3D"
+            />
+            <figcaption className="ar-mono">seametry.xyz homepage, dark theme. Screen recording, 12s loop.</figcaption>
+          </figure>
           <div className="ar-capture-stack">
             <Capture
               src="/media/seametry-basket.webp"

@@ -242,7 +242,7 @@ export const capabilities = [
 
 export const archive = [
   { name: "Nakupenda", type: "Social platform · product lead", years: "Since Dec 2025", href: "/work/nakupenda" },
-  { name: "Dash NG Shop", type: "Commerce operations", years: "", href: "/work/dash" },
+  { name: "Dash NG Shop", type: "Realtime commerce operations", years: "", href: "/work/dash", note: "Socket.io keeps customer, staff and admin views of inventory, orders and Paystack-verified payments in sync." },
   { name: "Rasman", type: "Music commerce", years: "", href: "/work/rasman" },
   { name: "Pearlcity", type: "Education platform", years: "2024–2025", href: "/work/pearlcity" },
 ] as const
