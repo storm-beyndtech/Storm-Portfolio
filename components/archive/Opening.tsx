@@ -13,7 +13,7 @@ export default function Opening() {
             alt="Victor Nwachukwu (Storm)"
             width={729}
             height={918}
-            sizes="(min-width: 1024px) 220px, 120px"
+            sizes="112px"
             priority
           />
         </div>

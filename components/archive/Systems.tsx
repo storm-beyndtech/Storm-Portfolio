@@ -2,6 +2,7 @@ import Link from "next/link"
 import { rugburn, seametry } from "@/content/archive"
 import Capture from "./Capture"
 import FullBleed from "./FullBleed"
+import ShowcaseLoops from "./ShowcaseLoops"
 import { ExternalIcon, NextIcon } from "./Icons"
 import SectionHead from "./SectionHead"
 import { ControlsDiagram, IssuanceDiagram, RedemptionDiagram } from "./SeametryDiagrams"
@@ -26,7 +27,7 @@ export default function Systems() {
             <p className="ar-mono ar-muted">{rugburn.snapshotLabel}</p>
             <dl>
               {rugburn.snapshot.map((item) => (
-                <div key={item.label} className={item.label === "Alerts" ? "is-risk" : undefined}>
+                <div key={item.label} className={`ar-reveal${item.label === "Alerts" ? " is-risk" : ""}`}>
                   <dd className="ar-figure">{item.value}</dd>
                   <dt className="ar-mono">{item.label}</dt>
                 </div>
@@ -59,6 +60,7 @@ export default function Systems() {
             />
           </div>
         </div>
+        <ShowcaseLoops />
         <div className="ar-grid ar-rugburn-detail">
           <div className="ar-concerns">
             <p className="ar-mono ar-muted">Engineering concerns</p>
@@ -131,7 +133,7 @@ export default function Systems() {
             { key: "controls", data: seametry.diagrams.controls, Diagram: ControlsDiagram },
             { key: "redemption", data: seametry.diagrams.redemption, Diagram: RedemptionDiagram },
           ].map(({ key, data, Diagram }, i) => (
-            <figure key={key} className="ar-diagram">
+            <figure key={key} className="ar-diagram ar-reveal">
               <div className="ar-diagram-head">
                 <span className="ar-mono ar-muted">{`S.${i + 1} · diagram`}</span>
                 <span className="ar-mono ar-state">{data.state}</span>

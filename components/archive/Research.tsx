@@ -13,7 +13,7 @@ export default function Research() {
       />
       <ol className="ar-index">
         {research.map((item) => (
-          <li key={item.id}>
+          <li key={item.id} className="ar-reveal">
             <a href={item.url} target="_blank" rel="noreferrer">
               <span className="ar-mono ar-muted ar-index-id">{item.id}</span>
               <span className="ar-index-title">{item.title}</span>

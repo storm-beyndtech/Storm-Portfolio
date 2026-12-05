@@ -15,29 +15,27 @@ export default function Methodology() {
     <section className="ar-section" id="method" aria-labelledby="method-title">
       <SectionHead title="How the systems are built" id="method-title" />
       <div className="ar-method">
-        {methodology.map((entry) => (
-          <article key={entry.id} className="ar-method-entry" aria-labelledby={`method-${entry.id}`}>
-            <h3 id={`method-${entry.id}`}>{entry.name}</h3>
-            <dl>
-              <div className="ar-method-row ar-method-problem">
-                <dt className="ar-mono ar-muted">Problem</dt>
-                <dd><p>{entry.problem}</p></dd>
+        {methodology.map((entry) => {
+          const panels = dimensions.filter(({ key }) => entry[key].length > 0)
+          const count = panels.length + 1
+          return (
+            <article key={entry.id} className="ar-method-entry" aria-labelledby={`method-${entry.id}`}>
+              <h3 id={`method-${entry.id}`}>{entry.name}</h3>
+              <div className="ar-method-panels" style={{ ["--n" as string]: count }}>
+                <section className="ar-panel is-first ar-reveal" aria-label={`${entry.name}: problem`}>
+                  <p className="ar-mono ar-panel-label"><span>01</span> Problem</p>
+                  <p className="ar-panel-text">{entry.problem}</p>
+                </section>
+                {panels.map(({ key, label }, i) => (
+                  <section key={key} className="ar-panel ar-reveal" aria-label={`${entry.name}: ${label.toLowerCase()}`}>
+                    <p className="ar-mono ar-panel-label"><span>{String(i + 2).padStart(2, "0")}</span> {label}</p>
+                    <ul>{entry[key].map((item) => <li key={item}>{item}</li>)}</ul>
+                  </section>
+                ))}
               </div>
-              {dimensions.map(({ key, label }) => {
-                const items = entry[key]
-                if (!items.length) return null
-                return (
-                  <div key={key} className="ar-method-row">
-                    <dt className="ar-mono ar-muted">{label}</dt>
-                    <dd>
-                      <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
-                    </dd>
-                  </div>
-                )
-              })}
-            </dl>
-          </article>
-        ))}
+            </article>
+          )
+        })}
       </div>
     </section>
   )

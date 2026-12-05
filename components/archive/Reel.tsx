@@ -32,7 +32,8 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
     }
   }, [active, playing, near])
 
-  const tall = item.height > item.width * 0.8
+  const ratio = item.width / item.height
+  const fit = Math.abs(ratio - 16 / 9) > 0.08
   return (
     <li
       className={`ar-slide${active ? " is-active" : ""}`}
@@ -41,7 +42,7 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
       data-index={index}
     >
       <figure>
-        <div className={`ar-slide-media${tall ? " is-tall" : ""}`}>
+        <div className={`ar-slide-media${fit ? " is-fit" : ""}`}>
           {item.type === "video" && near ? (
             <video
               ref={videoRef}

@@ -16,7 +16,7 @@ export default function LaunchDesk() {
         </header>
         <dl className="ar-ld-figures">
           {launchDesk.figures.map((item) => (
-            <div key={item.label} className={item.value.startsWith("-") ? "is-risk" : undefined}>
+            <div key={item.label} className={`ar-reveal${item.value.startsWith("-") ? " is-risk" : ""}`}>
               <dt className="ar-mono">{item.label}</dt>
               <dd className="ar-figure">{item.value.replace(/^-/, "−")}</dd>
             </div>
