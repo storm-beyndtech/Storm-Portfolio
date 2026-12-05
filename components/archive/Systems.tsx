@@ -38,8 +38,10 @@ export default function Systems() {
           <Capture
             className="ar-capture-main"
             src="/media/rugburn-casefile.webp"
-            alt="Rugburn public casefile page with a risk score and price chart"
-            caption="Public casefile, rugburn.io/containment. Captured 5 Dec 2026."
+            alt="Rugburn public casefile for Punch, with a safety score of 60, a price chart, and top-10 holders at 7.6 percent"
+            caption="Public casefile for Punch, rugburn.io/containment. Captured 5 Dec 2026."
+            width={1600}
+            height={1056}
             sizes="(min-width: 1024px) 64vw, 100vw"
           />
           <div className="ar-capture-stack">

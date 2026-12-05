@@ -65,11 +65,11 @@ export const reel: readonly ReelItem[] = [
     type: "image",
     src: "/media/rugburn-casefile.webp",
     width: 1600,
-    height: 1000,
+    height: 1056,
     kind: "product",
     title: "A public casefile on rugburn.io",
-    caption: "Containment casefile page, captured with headless Chrome on 5 Dec 2026.",
-    href: "https://rugburn.io/containment",
+    caption: "Public casefile for Punch on rugburn.io, captured 5 Dec 2026.",
+    href: "https://rugburn.io/containment/NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
   },
   {
     id: "seametry-melt",
@@ -157,7 +157,7 @@ export const reel: readonly ReelItem[] = [
     height: 1000,
     kind: "product",
     title: "The Augur",
-    caption: "Public ledger of pre-registered rug calls on rugburn.io, captured 5 Dec 2026.",
+    caption: "Public record of every pre-registered call, misses included. A different model from the v3.3 detector.",
     href: "https://rugburn.io/augury",
   },
   {
