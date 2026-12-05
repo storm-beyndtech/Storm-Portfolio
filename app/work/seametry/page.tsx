@@ -39,7 +39,7 @@ export default function SeametryCaseStudy() {
       <CaseStudySection index="02" title="Strike, Melt, claim." eyebrow="Protocol / implemented on devnet">
         <div className="decision-list">
           <div><span>01</span><strong>Formula</strong><p>An Alloy defines exact constituent quantities; no price oracle is needed to determine the exchange amounts.</p></div>
-          <div><span>02</span><strong>Strike</strong><p>Deposit the formula constituents to mint fungible Alloy shares, subject to the underlying assets' transfer rules.</p></div>
+          <div><span>02</span><strong>Strike</strong><p>Deposit the formula constituents to mint fungible Alloy shares, subject to the underlying assets’ transfer rules.</p></div>
           <div><span>03</span><strong>Melt</strong><p>Redeem shares into separately recorded claims on the underlying constituents.</p></div>
           <div><span>04</span><strong>Withdraw</strong><p>Each claim can be delivered independently. A restricted constituent can remain pending without automatically blocking the others.</p></div>
         </div>
@@ -47,7 +47,7 @@ export default function SeametryCaseStudy() {
       <CaseStudySection index="03" title="Issuer powers are part of the instrument." eyebrow="Evidence / execution">
         <div className="prose-grid">
           <p>The Go evidence core inspects SPL/Token-2022 mint state, issuer authorities and admission conditions. The goal is to show the rules surrounding a constituent before it becomes part of a financial product.</p>
-          <p>On mainnet, Allocations are a separate product: they quote, simulate and purchase admitted tokenized equities directly into a user's wallet via Jupiter. They do not issue Alloy shares.</p>
+          <p>On mainnet, Allocations are a separate product: they quote, simulate and purchase admitted tokenized equities directly into a user’s wallet via Jupiter. They do not issue Alloy shares.</p>
         </div>
       </CaseStudySection>
       <CaseStudySection index="04" title="What has been demonstrated—and what has not." eyebrow="Proof / boundaries">

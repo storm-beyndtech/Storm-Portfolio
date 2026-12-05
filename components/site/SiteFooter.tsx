@@ -3,18 +3,16 @@ import { profile } from "@/content/profile"
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="site-footer-grid">
-        <div>
-          <p className="footer-mark">{profile.mark} / {profile.name}</p>
-          <p>{profile.role}</p>
-        </div>
-        <div className="footer-links" aria-label="Footer links">
-          <Link href="/contact">Contact</Link>
+    <footer className="ar-footer">
+      <div className="ar-footer-inner">
+        <p className="ar-mono">{profile.mark} / {profile.name}</p>
+        <nav className="ar-footer-links" aria-label="Footer links">
           <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://x.com/rugburn_tm" target="_blank" rel="noreferrer">X</a>
+          <a href="https://www.linkedin.com/in/storm-beyndtech/" target="_blank" rel="noreferrer">LinkedIn</a>
           <Link href="/elsewhere">Elsewhere</Link>
-        </div>
-        <p className="footer-meta">© {new Date().getFullYear()} · {profile.location}</p>
+        </nav>
+        <p className="ar-mono ar-muted">Port Harcourt, Nigeria · Remote / Global</p>
       </div>
     </footer>
   )
