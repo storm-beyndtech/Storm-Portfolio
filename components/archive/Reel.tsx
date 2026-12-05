@@ -63,7 +63,7 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
               width={item.width}
               height={item.height}
               sizes="(min-width: 1024px) 60vw, 88vw"
-              loading="lazy"
+              loading={index === 0 ? "eager" : "lazy"}
             />
           )}
           <span className="ar-slide-tag ar-mono">{reelKindLabel[item.kind]}{item.type === "video" ? " · video" : ""}</span>
@@ -90,6 +90,12 @@ export default function Reel() {
   const [choice, setChoice] = useState<boolean | null>(null)
   const [hold, setHold] = useState(false)
   const [visible, setVisible] = useState(false)
+  // Let the poster paint and the page settle before the first video starts.
+  const [settled, setSettled] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setSettled(true), 2500)
+    return () => window.clearTimeout(id)
+  }, [])
   const total = reel.length
 
   // Autoplay is on by default and off under reduced motion, until the user chooses.
@@ -203,7 +209,7 @@ export default function Reel() {
             total={total}
             active={i === active}
             near={Math.abs(i - active) <= 1}
-            playing={playing && visible}
+            playing={playing && visible && settled}
           />
         ))}
       </ol>
