@@ -199,31 +199,10 @@ export const caseStudies: Record<string, CaseStudyData> = {
             layout: "lead",
             items: [
               {
-                type: "image",
-                src: "/media/rugburn-casefile.webp",
-                alt: "Rugburn public casefile for Punch, with a safety score of 60, a price chart, and top-10 holders at 7.6 percent",
-                width: 1600,
-                height: 1056,
-                caption: "Public casefile for Punch, rugburn.io/containment. Captured 5 Dec 2026.",
-                sizes: "(min-width: 1024px) 64vw, 100vw",
-              },
-              {
-                type: "image",
-                src: "/media/rugburn-deployers.webp",
-                alt: "Rugburn ranked deployers table",
-                width: 1600,
-                height: 1000,
-                caption: "Ranked deployers, rugburn.io/deployers.",
-                sizes: "(min-width: 1024px) 32vw, 100vw",
-              },
-              {
-                type: "image",
-                src: "/media/rugburn-mcp.webp",
-                alt: "Rugburn MCP server documentation page",
-                width: 1600,
-                height: 1000,
-                caption: "MCP server docs, rugburn.io/docs/mcp.",
-                sizes: "(min-width: 1024px) 32vw, 100vw",
+                type: "clip",
+                clip: "rugburn-containers",
+                caption:
+                  "Token containment map on rugburn.io/dashboard: plotted supply, score bands and casefile entry in one view. Muted screen recording.",
               },
             ],
           },
@@ -233,8 +212,9 @@ export const caseStudies: Record<string, CaseStudyData> = {
             items: [
               {
                 type: "clip",
-                clip: "rugburn-smart-money",
-                caption: "Top traders by PnL on rugburn.io, drawn as a risk-graded 3D map. Eight seconds of a live-product recording.",
+                clip: "rugburn-operators",
+                caption:
+                  "Operator record: rug rate, confirmed drains, taken floor and unresolved method on one deployer. Muted screen recording.",
               },
               {
                 type: "clip",

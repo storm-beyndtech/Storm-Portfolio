@@ -3,7 +3,6 @@ import { rugburn, seametry } from "@/content/archive"
 import AutoVideo from "./AutoVideo"
 import Capture from "./Capture"
 import FullBleed from "./FullBleed"
-import ShowcaseLoops from "./ShowcaseLoops"
 import { ExternalIcon, NextIcon } from "./Icons"
 import SectionHead from "./SectionHead"
 import { ControlsDiagram, IssuanceDiagram, RedemptionDiagram } from "./SeametryDiagrams"
@@ -37,31 +36,17 @@ export default function Systems() {
           </div>
         </div>
         <div className="ar-grid ar-captures">
-          <Capture
-            className="ar-capture-main"
-            src="/media/rugburn-casefile.webp"
-            alt="Rugburn public casefile for Punch, with a safety score of 60, a price chart, and top-10 holders at 7.6 percent"
-            caption="Public casefile for Punch, rugburn.io/containment. Captured 5 Dec 2026."
-            width={1600}
-            height={1056}
-            sizes="(min-width: 1024px) 64vw, 100vw"
-          />
-          <div className="ar-capture-stack">
-            <Capture
-              src="/media/rugburn-deployers.webp"
-              alt="Rugburn ranked deployers table"
-              caption="Ranked deployers, rugburn.io/deployers."
-              sizes="(min-width: 1024px) 32vw, 100vw"
+          <figure className="ar-capture ar-rugburn-lead">
+            <AutoVideo
+              className="ar-capture-media"
+              clip="rugburn-containers"
+              label="Rugburn token containment map: plotted supply, score bands and casefile entry"
             />
-            <Capture
-              src="/media/rugburn-mcp.webp"
-              alt="Rugburn MCP server documentation page"
-              caption="MCP server docs, rugburn.io/docs/mcp."
-              sizes="(min-width: 1024px) 32vw, 100vw"
-            />
-          </div>
+            <figcaption className="ar-mono">
+              Token containment map on rugburn.io/dashboard. Screen recording, muted.
+            </figcaption>
+          </figure>
         </div>
-        <ShowcaseLoops />
         <div className="ar-grid ar-rugburn-detail">
           <div className="ar-concerns">
             <p className="ar-mono ar-muted">Engineering concerns</p>

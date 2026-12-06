@@ -184,7 +184,7 @@ export default function Reel() {
     <section
       className="ar-reel"
       aria-roledescription="carousel"
-      aria-label="Work reel: product captures, published research media and Rugburn brand visuals"
+      aria-label="Work reel: selected product captures and published research media"
       onMouseEnter={() => setHold(true)}
       onMouseLeave={() => setHold(false)}
       onFocus={() => setHold(true)}
@@ -193,7 +193,7 @@ export default function Reel() {
       }}
     >
       <div className="ar-reel-bar">
-        <p className="ar-mono">Reel <span className="ar-muted">· real work, captured and published</span></p>
+        <p className="ar-mono">Selected work <span className="ar-muted">· recent captures</span></p>
         <div className="ar-reel-controls">
           <button
             type="button"
