@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { archive, experiments } from "@/content/archive"
 import { NextIcon } from "./Icons"
+import SectionHead from "./SectionHead"
 
 // Real captures from each case study. Projects without a capture are hidden
 // until one exists.
@@ -14,10 +15,11 @@ const thumbs: Record<string, { src: string; alt: string } | undefined> = {
 export default function Archive() {
   return (
     <section className="ar-section ar-archive-section" id="archive" aria-labelledby="archive-title">
-      <header className="ar-archive-head">
-        <h2 id="archive-title" className="ar-mono">Extended archive</h2>
-        <p className="ar-muted">Earlier product, design and engineering work.</p>
-      </header>
+      <SectionHead
+        title="Extended archive"
+        id="archive-title"
+        note="Earlier product, design and engineering work."
+      />
       <ul className="ar-tiles">
         {archive.filter((item) => thumbs[item.name]).map((item) => {
           const thumb = thumbs[item.name]!

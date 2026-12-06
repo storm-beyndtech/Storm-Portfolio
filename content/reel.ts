@@ -35,6 +35,33 @@ export const reelKindLabel: Record<ReelKind, string> = {
 
 export const reel: readonly ReelItem[] = [
   {
+    id: "rugburn-film",
+    type: "video",
+    src: "/media/clips/rugburn-film-desktop.mp4",
+    webm: "/media/clips/rugburn-film-desktop.webm",
+    poster: "/media/clips/rugburn-film-poster.webp",
+    width: 1280,
+    height: 720,
+    kind: "brand",
+    title: "Reconstruct the operation",
+    caption:
+      "Eight-second loop from the rugburn.io homepage hero: funding, timing and behavior rebuilt as one operation. Brand film, not case evidence.",
+    href: "https://rugburn.io",
+  },
+  {
+    id: "kylie-exit",
+    type: "video",
+    src: "/media/clips/kylie-exit-desktop.mp4",
+    webm: "/media/clips/kylie-exit-desktop.webm",
+    poster: "/media/clips/kylie-exit-poster.webp",
+    width: 1920,
+    height: 1080,
+    kind: "product",
+    title: "Every exit, on the record",
+    caption:
+      "KYLIE workstation: the exit hub behind one casefile, with the address, upstream trace and the operator wallets that reached it in view. Screen recording, muted.",
+  },
+  {
     id: "rugburn-containers",
     type: "video",
     src: "/media/clips/rugburn-containers-desktop.mp4",

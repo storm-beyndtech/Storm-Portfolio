@@ -27,7 +27,7 @@ export const rugburn = {
   url: "https://rugburn.io",
   caseStudy: "/work/rugburn",
   summary:
-    "A Solana risk and forensics engine in production. A Go worker on Fly.io gathers token, deployer and funding evidence, scores it, and serves the same result to a dashboard, an API, an MCP server and Telegram and Discord bots.",
+    "A Solana risk and forensics engine in production. A Go worker gathers token, deployer and market evidence, scores it, and serves one result to a dashboard, API, MCP server and bots. Evidence is append-only and hash-chained.",
   snapshotLabel: "Production snapshot",
   snapshot: [
     { value: "31,638", label: "Scans" },
@@ -57,7 +57,7 @@ export const seametry = {
   evidence: "https://github.com/BeyndtechArc/Seametry/blob/main/shared/evidence/hall-demo/transcript-devnet.json",
   caseStudy: "/work/seametry",
   summary:
-    "ETF-style baskets of tokenized stocks on Solana where any wallet can create and redeem. Before a stock enters a basket, a Go core reads from chain what its issuer can still do to it: freeze, pause, claw back, restrict transfers.",
+    "ETF-style baskets of tokenized stocks where any wallet can create and redeem. A Go core reads what each issuer can still do to a constituent: freeze, pause, claw back, restrict. The Hall holds no key and reads no price.",
   status: [
     { label: "Basket program (the Hall)", value: "Devnet" },
     { label: "Direct-wallet allocations", value: "Mainnet" },
@@ -156,38 +156,38 @@ export const methodology: readonly Methodology[] = [
     id: "rugburn",
     name: "Rugburn",
     problem:
-      "New Solana tokens move faster than anyone can investigate them by hand, and bots and agents were starting to act on them with no risk check in front.",
+      "New Solana tokens move faster than a person can investigate them, and bots were acting on them with no risk check in front.",
     architecture: [
       "A Go worker gathers contract, liquidity, holder, deployer and market evidence and runs the scan.",
-      "Results land in PostgreSQL, where evidence is append-only and hash-chained; scores are invalidated by events, with a TTL fallback.",
-      "The dashboard, API, MCP server and Telegram and Discord bots all read the same stored result.",
+      "Evidence lands in PostgreSQL append-only and hash-chained; scores invalidate on events, with a TTL fallback.",
+      "The dashboard, API, MCP server and bots read one stored result. MCP exposes pre_trade_check, monitor_position and screen_wallet.",
     ],
     implementation: [
-      "Sole engineer: Go worker, scoring, schema, Next.js dashboard, API and MCP server, bots and operations.",
-      "MCP tools include pre_trade_check, monitor_position and screen_wallet.",
+      "Sole engineer: Go worker, scoring, 53-table schema, Next.js dashboard, API and MCP server.",
     ],
     verification: [
-      "The v1 scoring model was discarded after it scored 0% F1 on its own calibration data.",
-      "Behavioral v3.3 model: 100% precision and 78% accuracy on a hand-labeled set of 41 tokens, with a regression test for each misclassification found.",
-      "Data staleness is exposed in API responses.",
+      "The first scoring model was discarded at 0% F1 on its own calibration data.",
+      "Behavioral v3.3: 100% precision and 78% accuracy on 41 hand-labeled tokens; every miss becomes a regression test.",
+      "Staleness is returned in the API rather than hidden.",
     ],
     tradeOffs: [], // STORM TO FILL
     failureModes: [], // STORM TO FILL
-    limitations: [], // STORM TO FILL
+    limitations: [
+      "Calibrated on 41 tokens, not a universal predictor. Provider gaps lower coverage, and public casefiles are redacted by design.",
+    ],
   },
   {
     id: "seametry",
     name: "Seametry",
     problem:
-      "A tokenized stock can be frozen, paused, clawed back or restricted by its issuer. A basket of eight of them is eight instruments that eight other parties still control, and a bundle of tokens is not a creation and redemption mechanism.",
+      "A tokenized stock can be frozen, paused, clawed back or restricted by its issuer. A basket of eight is eight instruments that eight other parties still control; a bundle of tokens is not a creation and redemption mechanism.",
     architecture: [
-      "The Hall: an Anchor program with five instructions (initialize_alloy, create, redeem, withdraw, sync). It holds no key and reads no price.",
-      "One Go core (Token-2022 decoding, admission policy, Merkle receipts, exact decimal amounts) serves the mobile app, proof console and API gateway.",
-      "Conformance vectors are shared by Go, Rust and a JavaScript receipt verifier, with a drift gate.",
+      "The Hall: five Anchor instructions, no key held and no price read.",
+      "Admission reads the mint and refuses a fee-on-transfer constituent, or one whose accounts start frozen.",
+      "One Go core serves the app, proof console and API; Go, Rust and JavaScript vectors share a drift gate.",
     ],
     implementation: [
-      "Solo founder: protocol, Go core, Next.js web app, Jupiter execution path and tests.",
-      "Mainnet direct-wallet allocations quote, simulate and buy admitted tokenized equities through Jupiter.",
+      "Solo founder: protocol, Go core, Next.js app, Jupiter execution path and tests.",
     ],
     verification: [
       "All five Hall instructions are tested in litesvm.",
@@ -195,7 +195,9 @@ export const methodology: readonly Methodology[] = [
     ],
     tradeOffs: [], // STORM TO FILL
     failureModes: [], // STORM TO FILL
-    limitations: [], // STORM TO FILL
+    limitations: [
+      "The Hall is devnet. Mainnet is direct-wallet allocation only; an audited mainnet basket is not shipped.",
+    ],
   },
 ]
 

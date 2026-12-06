@@ -33,6 +33,7 @@ export const clips = {
   "rugburn-operators": clip("rugburn-operators", 1920, 950, true),
   "kylie-trace": clip("kylie-trace", 1920, 950, true),
   "kylie-corrections": clip("kylie-corrections", 1920, 950, true),
+  "kylie-exit": clip("kylie-exit", 1920, 1080, true),
   "seametry-hall": clip("seametry-hall", 1280, 630),
   "seametry-light": clip("seametry-light", 1280, 630),
   "seametry-register": clip("seametry-register", 1280, 630),

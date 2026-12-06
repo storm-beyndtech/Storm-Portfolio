@@ -5,6 +5,7 @@ import Capture from "./Capture"
 import FullBleed from "./FullBleed"
 import { ExternalIcon, NextIcon } from "./Icons"
 import SectionHead from "./SectionHead"
+import SlotStat from "./SlotStat"
 import { ControlsDiagram, IssuanceDiagram, RedemptionDiagram } from "./SeametryDiagrams"
 
 export default function Systems() {
@@ -28,7 +29,7 @@ export default function Systems() {
             <dl>
               {rugburn.snapshot.map((item) => (
                 <div key={item.label} className={`ar-reveal${item.label === "Alerts" ? " is-risk" : ""}`}>
-                  <dd className="ar-figure">{item.value}</dd>
+                  <dd className="ar-figure"><SlotStat value={item.value} /></dd>
                   <dt className="ar-mono">{item.label}</dt>
                 </div>
               ))}

@@ -1,7 +1,7 @@
 import Image from "next/image"
-import { cv, opening } from "@/content/archive"
+import { opening } from "@/content/archive"
 import { profile } from "@/content/profile"
-import { DownloadIcon, ExternalIcon } from "./Icons"
+import { GithubIcon, NextIcon, XIcon } from "./Icons"
 
 export default function Opening() {
   return (
@@ -15,34 +15,40 @@ export default function Opening() {
                 alt="Victor Nwachukwu (Storm)"
                 width={400}
                 height={510}
-                sizes="(min-width: 1024px) 136px, 72px"
+                sizes="(min-width: 1024px) 240px, (min-width: 768px) 176px, 112px"
                 priority
               />
             </div>
+            <div className="ar-heat" aria-hidden="true" />
+            <div className="ar-heat-grid" aria-hidden="true" />
+            <div className="ar-scan" aria-hidden="true" />
+            <div className="ar-track" aria-hidden="true" />
+            <div className="ar-surveil" aria-hidden="true">
+              <span className="ar-surveil-head"><span className="ar-surveil-dot" />TRK-01 · subject</span>
+              <span className="ar-surveil-name">Victor Nwachukwu</span>
+              <span className="ar-surveil-meta ar-surveil-role">On-chain investigation</span>
+              <span className="ar-surveil-meta">Port Harcourt, NG</span>
+            </div>
           </figure>
-          <p className="ar-id-text">
-            <strong>{profile.name}</strong>
-            <span>Storm · {opening.location}</span>
-          </p>
         </div>
         <h1 id="ar-title" className="ar-hero-title">
           <span className="ar-hero-l1">On-chain investigation</span>{" "}
-          <span className="ar-hero-l2">and engineering.<span className="ar-caret" aria-hidden="true" /></span>
+          <span className="ar-hero-l2">and engineering.</span>
         </h1>
         <p className="ar-lede">{profile.description}</p>
         <div className="ar-hero-side">
           <p className="ar-founder">{opening.founder}</p>
-          <div className="ar-cv">
-            {[cv.engineering, cv.investigation].map((item) => (
-              <a key={item.href} className="ar-button" href={item.href} download>
-                <DownloadIcon />
-                <span>{item.label}</span>
-              </a>
-            ))}
-          </div>
+          <a className="ar-button ar-hero-contact" href="#contact">
+            <span>Contact</span>
+            <NextIcon />
+          </a>
           <p className="ar-social">
-            <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub <ExternalIcon /></a>
-            <a href={profile.links.x} target="_blank" rel="noreferrer">X <ExternalIcon /></a>
+            <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <GithubIcon />
+            </a>
+            <a href={profile.links.x} target="_blank" rel="noreferrer" aria-label="X">
+              <XIcon />
+            </a>
           </p>
         </div>
       </div>

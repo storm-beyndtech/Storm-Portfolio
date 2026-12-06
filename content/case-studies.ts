@@ -200,9 +200,9 @@ export const caseStudies: Record<string, CaseStudyData> = {
             items: [
               {
                 type: "clip",
-                clip: "rugburn-containers",
+                clip: "kylie-exit",
                 caption:
-                  "Token containment map on rugburn.io/dashboard: plotted supply, score bands and casefile entry in one view. Muted screen recording.",
+                  "KYLIE workstation: a Rugburn casefile traced from funding and buyers through the exit hub, with the observables behind a cash-out wallet in view. Muted screen recording.",
               },
             ],
           },
@@ -212,14 +212,29 @@ export const caseStudies: Record<string, CaseStudyData> = {
             items: [
               {
                 type: "clip",
+                clip: "rugburn-containers",
+                caption:
+                  "Token containment map on rugburn.io/dashboard: plotted supply, score bands and casefile entry in one view. Muted screen recording.",
+              },
+              {
+                type: "clip",
                 clip: "rugburn-operators",
                 caption:
                   "Operator record: rug rate, confirmed drains, taken floor and unresolved method on one deployer. Muted screen recording.",
               },
+            ],
+          },
+          {
+            kind: "media",
+            layout: "lead",
+            items: [
               {
-                type: "clip",
-                clip: "rugburn-film",
-                caption: "Eight-second loop from the rugburn.io homepage film. Brand film, not case evidence.",
+                type: "image",
+                src: "/case-studies/rugburn/rugburn-flyer.webp",
+                alt: "Rugburn brand flyer: a black skeleton silhouette on an orange field, with the Rugburn wordmark",
+                width: 2400,
+                height: 1350,
+                caption: "Rugburn brand flyer. Artwork, not case evidence.",
               },
             ],
           },
