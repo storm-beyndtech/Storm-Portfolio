@@ -25,7 +25,7 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (near && playing) {
+    if (active && playing) {
       video.play().catch(() => {})
     } else {
       video.pause()
@@ -46,7 +46,6 @@ function Slide({ item, index, total, active, near, playing }: { item: ReelItem; 
           {item.type === "video" && near ? (
             <video
               ref={videoRef}
-              autoPlay
               muted
               loop
               playsInline
@@ -183,6 +182,7 @@ export default function Reel() {
   return (
     <section
       className="ar-reel"
+      id="reel"
       aria-roledescription="carousel"
       aria-label="Work reel: selected product captures and published research media"
       onMouseEnter={() => setHold(true)}
@@ -193,7 +193,10 @@ export default function Reel() {
       }}
     >
       <div className="ar-reel-bar">
-        <p className="ar-mono">Selected work <span className="ar-muted">· recent captures</span></p>
+        <p className="ar-reel-title">
+          <span className="ar-reel-rec" aria-hidden="true" />
+          Reel <span className="ar-muted">{total} captures · shipped products and published cases</span>
+        </p>
         <div className="ar-reel-controls">
           <button
             type="button"

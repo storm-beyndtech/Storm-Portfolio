@@ -38,7 +38,9 @@ lib/                 Site URL resolution
 public/              Résumé, case-study evidence, and artwork
 ```
 
-Client components are limited to the theme and mobile navigation controls, the hero carousel, and the contact form. The surrounding pages and case studies remain Server Components.
+Client components are limited to the mobile navigation, theme toggle, hero islands (dither field, dithered portrait), the reel, the lab demos, autoplaying video, and the contact form. Type: Geist, Geist Mono and Geist Pixel. One accent, acid #98AD39, across a light theme (the default) and a dark one. The surrounding pages and case studies remain Server Components.
+
+Generated assets: `node scripts/portrait-dither.mjs` renders the portrait fallbacks; `node scripts/skin.mjs` grows the surface textures (about 40 s).
 
 ## Local development
 
@@ -80,7 +82,7 @@ EMAIL_TO=
 
 `NEXT_PUBLIC_SITE_URL` is preferred for canonical URLs. Vercel production URL variables are used when it is absent. Local development falls back to `http://localhost:3000`.
 
-The contact API requires SMTP credentials and never ships a password fallback. All visible contact actions lead to the context-aware form; social channels remain available independently.
+The contact API requires SMTP credentials and never ships a password fallback; without them it answers 503 and the form offers a mailto link. Check the settings with `node --env-file=.env.local scripts/check-mail.mjs` (add `--send` for one test message to `EMAIL_TO`). All visible contact actions lead to the context-aware form; social channels remain available independently.
 
 ## Content rules
 

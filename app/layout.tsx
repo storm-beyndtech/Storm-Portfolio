@@ -1,24 +1,22 @@
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono, Martian_Mono } from "next/font/google"
-import localFont from "next/font/local"
-import SiteFooter from "@/components/site/SiteFooter"
+import { Geist, Geist_Mono, Geist_Pixel } from "next/font/google"
 import Interactions from "@/components/archive/Interactions"
+import SiteFooter from "@/components/site/SiteFooter"
 import SiteHeader from "@/components/site/SiteHeader"
+import { themeBootScript } from "@/components/site/theme"
 import { profile } from "@/content/profile"
 import { getSiteUrl } from "@/lib/site-url"
 import "./globals.css"
 import "./archive.css"
 import "./case.css"
+import "./system.css"
 
+// One superfamily, three voices: Geist reads, Geist Mono carries data and
+// provenance, Geist Pixel is the display voice for names and numbers. Its ELSH
+// axis (element shape) is animated on hover. No fourth face.
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" })
-const display = Martian_Mono({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["wdth"] })
-const hero = localFont({
-  src: "./fonts/space-grotesk-latin.woff2",
-  variable: "--font-hero",
-  display: "swap",
-  weight: "300 700",
-})
+const pixel = Geist_Pixel({ subsets: ["latin"], variable: "--font-display", display: "swap", weight: "variable", axes: ["ELSH"], adjustFontFallback: false })
 const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
@@ -52,10 +50,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  colorScheme: "dark",
-  themeColor: [
-    { color: "#111111" },
-  ],
+  colorScheme: "light dark",
+  themeColor: "#f3f2ec",
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -71,9 +67,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     knowsAbout: ["Software engineering", "Product design", "Data systems", "Behavioral intelligence", "Financial systems"],
   }
 
+  // data-theme is set before paint by the boot script, so the server value may differ
   return (
-    <html lang="en" data-theme="dark" className={`${geist.variable} ${geistMono.variable} ${display.variable} ${hero.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${geist.variable} ${geistMono.variable} ${pixel.variable}`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       </head>
       <body>

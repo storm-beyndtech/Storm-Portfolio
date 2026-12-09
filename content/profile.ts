@@ -22,9 +22,9 @@ export const profile = {
 
 export const navigation = [
   { label: "Work", href: "/#work" },
-  { label: "Research", href: "/#research" },
+  { label: "Investigations", href: "/#research" },
+  { label: "Engagements", href: "/#engagements" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/#contact" },
 ] as const
 export const evidence = [
   { value: "31,638", label: "Forensic scans" },

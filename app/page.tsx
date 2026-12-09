@@ -1,18 +1,18 @@
 import Archive from "@/components/archive/Archive"
-import Capabilities from "@/components/archive/Capabilities"
 import Contact from "@/components/archive/Contact"
 import FeatureClip from "@/components/archive/FeatureClip"
 import LaunchDesk from "@/components/archive/LaunchDesk"
-import Methodology from "@/components/archive/Methodology"
-import Opening from "@/components/archive/Opening"
 import Reel from "@/components/archive/Reel"
 import Research from "@/components/archive/Research"
 import Systems from "@/components/archive/Systems"
+import Hero from "@/components/hero/Hero"
+import Engagements from "@/components/home/Engagements"
+import Lab from "@/components/lab/Lab"
 
 export default function Home() {
   return (
     <main id="main-content" className="ar-main">
-      <Opening />
+      <Hero />
       <Reel />
       <Systems />
       <FeatureClip
@@ -25,8 +25,8 @@ export default function Home() {
       />
       <LaunchDesk />
       <Research />
-      <Methodology />
-      <Capabilities />
+      <Lab />
+      <Engagements />
       <Archive />
       <Contact />
     </main>

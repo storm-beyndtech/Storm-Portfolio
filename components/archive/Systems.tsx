@@ -2,7 +2,6 @@ import Link from "next/link"
 import { rugburn, seametry } from "@/content/archive"
 import AutoVideo from "./AutoVideo"
 import Capture from "./Capture"
-import FullBleed from "./FullBleed"
 import { ExternalIcon, NextIcon } from "./Icons"
 import SectionHead from "./SectionHead"
 import SlotStat from "./SlotStat"
@@ -65,15 +64,6 @@ export default function Systems() {
           </div>
         </div>
       </article>
-
-      <FullBleed
-        src="/work/rugburn-reconstruct-the-operation.webp"
-        alt="Rugburn banner: Reconstruct the Operation, with funding lines converging"
-        width={2400}
-        height={1212}
-        label="Brand / campaign visual"
-        caption="Rugburn campaign banner. Brand artwork, not case evidence."
-      />
 
       <article className="ar-system ar-seametry" aria-labelledby="seametry-title">
         <div className="ar-grid">

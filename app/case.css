@@ -1,5 +1,5 @@
 /* Case studies in the archive design system.
-   Same graphite ground, bone type, 1px #292929 rules, mono metadata, red only for risk. */
+   Same graphite ground, bone type, 1px var(--ar-line) rules, mono metadata, red only for risk. */
 
 .cs-page {
   padding-bottom: clamp(3rem, 6vw, 5rem);
@@ -25,11 +25,9 @@
   margin: 0.6rem 0 1rem;
   font-family: var(--ar-display);
   font-size: clamp(2.75rem, 9vw, 6.5rem);
-  font-stretch: 75%;
-  font-weight: 300;
-  line-height: 0.88;
+  font-weight: 400;
+  line-height: 0.96;
   letter-spacing: -0.035em;
-  text-transform: uppercase;
   overflow-wrap: break-word;
 }
 
@@ -136,10 +134,11 @@
 .cs-section-head h2 {
   max-width: 20ch;
   margin: 0.75rem 0 0;
-  font-size: clamp(1.5rem, 3.2vw, 2.4rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-family: var(--ar-display);
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
 }
 
@@ -247,7 +246,7 @@
 .cs-note {
   padding: 1.25rem 1.25rem 1.4rem;
   border: 1px solid var(--ar-line);
-  background: #141414;
+  background: var(--ar-bg-2);
 }
 
 .cs-note-code {
@@ -275,7 +274,7 @@
   margin: 0;
   padding: 1.1rem;
   border: 1px solid var(--ar-line);
-  background: #131313;
+  background: var(--ar-bg-2);
 }
 
 .cs-diagram figcaption {
@@ -318,7 +317,7 @@
 }
 
 .cs-diagram li[data-state="planned"] {
-  background: #0d0d0d;
+  background: var(--ar-sunk);
 }
 
 .cs-diagram li[data-state="planned"] strong {
@@ -370,7 +369,7 @@
   position: relative;
   overflow: hidden;
   border: 1px solid var(--ar-line);
-  background: #070707;
+  background: var(--ar-sunk);
 }
 
 .cs-frame img,
@@ -526,10 +525,8 @@
 .cs-next strong {
   font-family: var(--ar-display);
   font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-  font-stretch: 75%;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
 }
 
 .cs-next svg {
@@ -610,11 +607,9 @@
   margin: 0.6rem 0 1rem;
   font-family: var(--ar-display);
   font-size: clamp(2.75rem, 9vw, 6.5rem);
-  font-stretch: 75%;
-  font-weight: 300;
-  line-height: 0.88;
+  font-weight: 400;
+  line-height: 0.96;
   letter-spacing: -0.035em;
-  text-transform: uppercase;
 }
 
 .wk-standfirst {
@@ -676,11 +671,9 @@
   grid-row: 1;
   font-family: var(--ar-display);
   font-size: clamp(1.5rem, 3vw, 2.1rem);
-  font-stretch: 80%;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
 }
 
 .wk-list a > svg {
@@ -722,10 +715,8 @@
   margin: 0.55rem 0 0.6rem;
   font-family: var(--ar-display);
   font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-stretch: 80%;
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
 }
 
 .wk-early-inner p:last-child {

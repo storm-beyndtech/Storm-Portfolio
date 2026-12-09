@@ -1,4 +1,5 @@
 import ContactForm from "@/components/contact/ContactForm"
+import { SocialIcons } from "@/components/site/SiteFooter"
 import { profile } from "@/content/profile"
 
 export default function Contact() {
@@ -8,13 +9,13 @@ export default function Contact() {
       <div className="ar-grid">
         <div className="ar-contact-copy">
           <p>Investigation and engineering for small teams building on Solana, with a focus on projects and platforms in Africa. Remote, from Port Harcourt.</p>
-          <p className="ar-mono ar-muted">
+          <p className="ar-mono ar-muted ar-contact-direct">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <SocialIcons />
           </p>
         </div>
         <div className="ar-contact-form">
-          <p className="ar-mono ar-muted ar-contact-label">Send a message</p>
-          <ContactForm initialIntent="role" />
+          <ContactForm initialIntent="investigation" />
         </div>
       </div>
     </section>

@@ -6,8 +6,10 @@ const MAX_COMPANY_LENGTH = 160
 const MAX_MESSAGE_LENGTH = 6000
 
 const intentLabels = {
+  investigation: "Investigation / casefile",
+  infrastructure: "Risk & forensics infrastructure",
+  project: "Solana engineering / contract work",
   role: "Hiring / full-time role",
-  project: "Contract / project work",
   collaboration: "Product collaboration",
   speaking: "Speaking / advisory",
   other: "Something else",
@@ -71,7 +73,7 @@ export async function POST(request: NextRequest) {
     if (!smtpUser || !smtpPass || !recipient) {
       console.error("Portfolio contact email is not configured.")
       return NextResponse.json(
-        { error: "Email delivery is temporarily unavailable. Contact Storm directly by email." },
+        { error: "Email delivery is temporarily unavailable. Email Victor directly." },
         { status: 503 },
       )
     }
@@ -116,7 +118,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Portfolio contact delivery failed:", error)
     return NextResponse.json(
-      { error: "Message delivery failed. Contact Storm directly by email." },
+      { error: "Message delivery failed. Email Victor directly." },
       { status: 500 },
     )
   }
