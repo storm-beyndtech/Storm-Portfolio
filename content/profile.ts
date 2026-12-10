@@ -12,7 +12,7 @@ export const profile = {
   links: {
     github: process.env.NEXT_PUBLIC_GITHUB_URL?.trim() || "https://github.com/storm-beyndtech",
     discord: process.env.NEXT_PUBLIC_DISCORD_URL?.trim() || "/contact?intent=other&channel=discord",
-    x: process.env.NEXT_PUBLIC_TWITTER_URL?.trim() || "https://x.com/beyndtech",
+    x: process.env.NEXT_PUBLIC_TWITTER_URL?.trim() || "https://x.com/rugburn_tm",
     telegram: process.env.NEXT_PUBLIC_TELEGRAM_URL?.trim() || "/contact?intent=other&channel=telegram",
     whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim() || "/contact?intent=other&channel=whatsapp",
     behance: process.env.NEXT_PUBLIC_BEHANCE_URL?.trim() || "https://www.behance.net/bigstorm-beyndtech",
