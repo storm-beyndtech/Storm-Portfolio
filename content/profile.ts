@@ -27,7 +27,7 @@ export const navigation = [
   { label: "About", href: "/about" },
 ] as const
 export const evidence = [
-  { value: "31,638", label: "Forensic scans" },
+  { value: "42,000+", label: "Forensic scans" },
   { value: "2,479", label: "Deployer profiles" },
   { value: "723", label: "Mapped deployer edges" },
   { value: "2,866", label: "Alerts raised" },

@@ -59,7 +59,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
       { label: "Published research", href: "https://x.com/rugburn_tm/status/2128889812308357446", external: true },
     ],
     metrics: [
-      { value: "31,638", label: "Scans", detail: "Production corpus" },
+      { value: "42,000+", label: "Scans", detail: "Production corpus" },
       { value: "2,479", label: "Deployer profiles", detail: "Behavior and funding history" },
       { value: "723", label: "Mapped edges", detail: "Funding relationships with provenance" },
       { value: "2,866", label: "Alerts", detail: "API, MCP and bots", risk: true },

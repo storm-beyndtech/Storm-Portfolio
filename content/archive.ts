@@ -30,7 +30,7 @@ export const rugburn = {
     "A Solana risk and forensics engine in production. A Go worker gathers token, deployer and market evidence, scores it, and serves one result to a dashboard, API, MCP server and bots. Evidence is append-only and hash-chained.",
   snapshotLabel: "Production snapshot",
   snapshot: [
-    { value: "31,638", label: "Scans" },
+    { value: "42,000+", label: "Scans" },
     { value: "2,479", label: "Deployer profiles" },
     { value: "723", label: "Edges" },
     { value: "2,866", label: "Alerts" },
