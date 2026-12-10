@@ -157,7 +157,6 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "bullets",
             items: [
               "The v1 scoring model was discarded after it scored 0% F1 on its own calibration data.",
-              "The behavioral v3.3 model scores 100% precision and 78% accuracy on a hand-labeled set of 41 tokens.",
               "Every misclassification found becomes a regression test.",
             ],
           },
@@ -165,7 +164,22 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "note",
             code: "AUG-01",
             title: "Claims stay attached to their outcome.",
-            text: "The Augury direction records selected calls before outcomes resolve and keeps the result attached, misses included. The public record is still an emerging corpus, so no accuracy claim is made here for it.",
+            text: "The Augury direction records selected calls before outcomes resolve and keeps the result attached, misses included. The Augur record on rugburn.io marks the sample as early and provisional.",
+          },
+          {
+            kind: "panels",
+            items: [
+              {
+                label: "Backtest",
+                title: "v3.3 risk model, backtest on 41 tokens",
+                text: "100% precision, 78% accuracy.",
+              },
+              {
+                label: "Live record",
+                title: "Augur live calls, 31% against a 28% base rate",
+                text: "Pre-registered calls from the public Augur record on rugburn.io/augury, checked 10 Dec 2026.",
+              },
+            ],
           },
         ],
       },

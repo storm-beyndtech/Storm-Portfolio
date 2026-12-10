@@ -167,7 +167,8 @@ export const methodology: readonly Methodology[] = [
     ],
     verification: [
       "The first scoring model was discarded at 0% F1 on its own calibration data.",
-      "Behavioral v3.3: 100% precision and 78% accuracy on 41 hand-labeled tokens; every miss becomes a regression test.",
+      "v3.3 risk model, backtest on 41 tokens: 100% precision, 78% accuracy. Every miss becomes a regression test.",
+      "Augur live calls, 31% against a 28% base rate.",
       "Staleness is returned in the API rather than hidden.",
     ],
     tradeOffs: [], // STORM TO FILL
