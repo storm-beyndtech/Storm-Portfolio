@@ -1,6 +1,6 @@
 // Case study content for /work/*. Rendered by components/case/CaseStudy.tsx in the
 // archive design system. Every figure here is already published in content/archive.ts
-// or in the source repositories. No private case data, no identity or attribution claims.
+// or in the source repositories. No private case data, and no claims about who controls a wallet.
 
 import type { ClipId } from "./media"
 
@@ -59,10 +59,10 @@ export const caseStudies: Record<string, CaseStudyData> = {
       { label: "Published research", href: "https://x.com/rugburn_tm/status/2128889812308357446", external: true },
     ],
     metrics: [
-      { value: "31,638", label: "Scans", detail: "Production corpus" },
-      { value: "2,479", label: "Deployer profiles", detail: "Behavior and funding history" },
-      { value: "723", label: "Mapped edges", detail: "Funding relationships with provenance" },
-      { value: "2,866", label: "Alerts", detail: "API, MCP and bots", risk: true },
+      { value: "42,000+", label: "Scans", detail: "Production corpus" },
+      { value: "2,400+", label: "Deployer profiles", detail: "Behavior and funding history" },
+      { value: "700+", label: "Mapped edges", detail: "Funding relationships with provenance" },
+      { value: "2,800+", label: "Alerts", detail: "API, MCP and bots", risk: true },
     ],
     sections: [
       {
@@ -99,7 +99,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "bullets",
             numbered: true,
             items: [
-              "Resolve the subject. Separate program infrastructure from the human-controlled identity the evidence supports.",
+              "Resolve the subject. Separate program infrastructure from the person or group the evidence supports.",
               "Reconstruct the funding path. Walk creator, deployer and early-buyer flows, keeping provider facts, on-chain evidence and inferred relationships distinguishable.",
               "Exclude shared rails. Exchange and provider infrastructure connects unrelated users; an edge is not coordination until it carries provenance and confidence.",
               "Check every figure against a second data source before it is published. A single provider is not a finding.",
@@ -157,7 +157,6 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "bullets",
             items: [
               "The v1 scoring model was discarded after it scored 0% F1 on its own calibration data.",
-              "The behavioral v3.3 model scores 100% precision and 78% accuracy on a hand-labeled set of 41 tokens.",
               "Every misclassification found becomes a regression test.",
             ],
           },
@@ -165,7 +164,22 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "note",
             code: "AUG-01",
             title: "Claims stay attached to their outcome.",
-            text: "The Augury direction records selected calls before outcomes resolve and keeps the result attached, misses included. The public record is still an emerging corpus, so no accuracy claim is made here for it.",
+            text: "The Augury direction records selected calls before outcomes resolve and keeps the result attached, misses included. The Augur record on rugburn.io marks the sample as early and provisional.",
+          },
+          {
+            kind: "panels",
+            items: [
+              {
+                label: "Backtest",
+                title: "v3.3 risk model, backtest on 41 tokens",
+                text: "100% precision, 78% accuracy.",
+              },
+              {
+                label: "Live record",
+                title: "Augur live calls, 31% against a 28% base rate",
+                text: "Pre-registered calls from the public Augur record on rugburn.io/augury, checked 10 Dec 2026.",
+              },
+            ],
           },
         ],
       },

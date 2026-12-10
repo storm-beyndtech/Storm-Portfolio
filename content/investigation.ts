@@ -13,5 +13,5 @@ export const launchDesk = {
     { value: "17", label: "Desk trading wallets" },
     { value: "+8,929.19 SOL", label: "Realized by those 17 wallets" },
   ],
-  note: "Observed on-chain activity only. No identity claims.",
+  note: "Observed on-chain activity only. No claims about who is behind any wallet.",
 } as const

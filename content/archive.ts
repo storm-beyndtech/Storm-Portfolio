@@ -4,8 +4,8 @@
 // already published somewhere Storm controls.
 
 export const cv = {
+  investigation: { label: "Investigator CV", href: "/Victor_Nwachukwu_Investigator_CV.pdf" },
   engineering: { label: "Engineering CV", href: "/Victor_Nwachukwu_Software_Engineer.pdf" },
-  investigation: { label: "Investigation CV", href: "/Victor_Nwachukwu_Investigator_CV.pdf" },
 } as const
 
 export const opening = {
@@ -30,10 +30,10 @@ export const rugburn = {
     "A Solana risk and forensics engine in production. A Go worker gathers token, deployer and market evidence, scores it, and serves one result to a dashboard, API, MCP server and bots. Evidence is append-only and hash-chained.",
   snapshotLabel: "Production snapshot",
   snapshot: [
-    { value: "31,638", label: "Scans" },
-    { value: "2,479", label: "Deployer profiles" },
-    { value: "723", label: "Edges" },
-    { value: "2,866", label: "Alerts" },
+    { value: "42,000+", label: "Scans" },
+    { value: "2,400+", label: "Deployer profiles" },
+    { value: "700+", label: "Edges" },
+    { value: "2,800+", label: "Alerts" },
   ],
   concerns: [
     "Funding topology reconstruction",
@@ -167,7 +167,8 @@ export const methodology: readonly Methodology[] = [
     ],
     verification: [
       "The first scoring model was discarded at 0% F1 on its own calibration data.",
-      "Behavioral v3.3: 100% precision and 78% accuracy on 41 hand-labeled tokens; every miss becomes a regression test.",
+      "v3.3 risk model, backtest on 41 tokens: 100% precision, 78% accuracy. Every miss becomes a regression test.",
+      "Augur live calls, 31% against a 28% base rate.",
       "Staleness is returned in the API rather than hidden.",
     ],
     tradeOffs: [], // STORM TO FILL
