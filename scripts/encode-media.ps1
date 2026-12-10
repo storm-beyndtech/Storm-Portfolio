@@ -2,7 +2,9 @@
 #
 #   powershell -File scripts/encode-media.ps1 `
 #     -SeametrySource "C:\path\to\seametry.mp4" `
-#     -RugburnSource "C:\path\to\rugburn-dashboard.mp4"
+#     -RugburnSource "C:\path\to\rugburn-dashboard.mp4" `
+#     -KylieSource   "C:\path\to\kylie-workstation.mp4" `
+#     -KylieExitSource "C:\path\to\kylie-exit-hub.mp4"
 #
 # Sources are used at native resolution. Screen recordings are cropped to remove
 # the browser chrome before encoding. A 1080p source also produces a 720p-class
@@ -12,7 +14,9 @@ param(
   [string]$FFmpeg = "ffmpeg",
   [string]$Repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
   [string]$SeametrySource,
-  [string]$RugburnSource
+  [string]$RugburnSource,
+  [string]$KylieSource,
+  [string]$KylieExitSource
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,6 +29,9 @@ $clips = @(
   @{ id = "rugburn-film";        src = Join-Path $Repo "public\work\rugburn-film-loop.mp4"; start = $null; dur = $null; hd = $false },
   @{ id = "rugburn-containers";  src = $RugburnSource; start = 33.5; dur = 10.5; hd = $true; crop = "1920:950:0:130" },
   @{ id = "rugburn-operators";   src = $RugburnSource; start = 18;   dur = 10.5; hd = $true; crop = "1920:950:0:130" },
+  @{ id = "kylie-trace";         src = $KylieSource;   start = 5.5;  dur = 9;    hd = $true; crop = "1920:950:0:130" },
+  @{ id = "kylie-corrections";   src = $KylieSource;   start = 42;   dur = 10;   hd = $true; crop = "1920:950:0:130" },
+  @{ id = "kylie-exit";          src = $KylieExitSource; start = 25;  dur = 5.9;  hd = $true },
   @{ id = "launchdesk-money";    src = Join-Path $Repo "public\media\launchdesk-money.mp4"; start = $null; dur = $null; hd = $false },
   @{ id = "launchdesk-ahead";    src = Join-Path $Repo "public\media\launchdesk-ahead.mp4"; start = $null; dur = $null; hd = $false },
   @{ id = "launchdesk-slot";     src = Join-Path $Repo "public\media\launchdesk-slot.mp4";  start = $null; dur = $null; hd = $false },

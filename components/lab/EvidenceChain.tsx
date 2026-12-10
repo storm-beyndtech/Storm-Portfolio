@@ -16,7 +16,7 @@ const EVENTS = [
   "holders.snapshot  top10=61.2%  slot=318204117",
   "liquidity.removed  pool=Ray…v4  share=0.94",
   "score.invalidated  reason=new_evidence",
-  "casefile.linked  id=CASE-0001",
+  "casefile.linked  id=KYLIE-2026-001",
   "exit.observed  to=CEX deposit  sol=44.12",
 ]
 

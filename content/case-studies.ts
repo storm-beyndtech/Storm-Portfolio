@@ -196,6 +196,18 @@ export const caseStudies: Record<string, CaseStudyData> = {
         blocks: [
           {
             kind: "media",
+            layout: "lead",
+            items: [
+              {
+                type: "clip",
+                clip: "kylie-exit",
+                caption:
+                  "KYLIE workstation: a Rugburn casefile traced from funding and buyers through the exit hub, with the observables behind a cash-out wallet in view. Muted screen recording.",
+              },
+            ],
+          },
+          {
+            kind: "media",
             layout: "pair",
             items: [
               {

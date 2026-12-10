@@ -49,6 +49,19 @@ export const reel: readonly ReelItem[] = [
     href: "https://rugburn.io",
   },
   {
+    id: "kylie-exit",
+    type: "video",
+    src: "/media/clips/kylie-exit-desktop.mp4",
+    webm: "/media/clips/kylie-exit-desktop.webm",
+    poster: "/media/clips/kylie-exit-poster.webp",
+    width: 1920,
+    height: 1080,
+    kind: "product",
+    title: "Every exit, on the record",
+    caption:
+      "KYLIE workstation: the exit hub behind one casefile, with the address, upstream trace and the operator wallets that reached it in view. Screen recording, muted.",
+  },
+  {
     id: "rugburn-containers",
     type: "video",
     src: "/media/clips/rugburn-containers-desktop.mp4",
@@ -74,6 +87,19 @@ export const reel: readonly ReelItem[] = [
     title: "Open AP ETFs",
     caption: "seametry.xyz homepage, with the Hall drawn in 3D. Screen recording, 12s loop.",
     href: "https://seametry.xyz",
+  },
+  {
+    id: "kylie-corrections",
+    type: "video",
+    src: "/media/clips/kylie-corrections-desktop.mp4",
+    webm: "/media/clips/kylie-corrections-desktop.webm",
+    poster: "/media/clips/kylie-corrections-poster.webp",
+    width: 1920,
+    height: 950,
+    kind: "product",
+    title: "The record changes",
+    caption:
+      "KYLIE workstation: corrections to a Rugburn casefile, each one showing what was believed and what replaced it. Screen recording, muted.",
   },
   {
     id: "rugburn-operators",
