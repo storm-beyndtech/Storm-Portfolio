@@ -694,3 +694,22 @@ body {
 .ar-icons a:hover { color: var(--ar-acc); }
 .ar-icons svg { width: 15px; height: 15px; }
 .ar-contact-direct { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
+
+/* Desktop CV pair: Investigator CV as an outlined button, Engineering CV as a quieter link beside it */
+.ar-nav-cv { display: flex; align-items: center; gap: 0.75rem; margin-left: 0.75rem; }
+.ar-nav .ar-nav-cv-main {
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ar-line-2);
+  color: var(--ar-fg);
+  transition: border-color 160ms var(--ar-ease), color 160ms var(--ar-ease);
+}
+.ar-nav .ar-nav-cv-main:hover { border-color: var(--ar-acc); color: var(--ar-acc); }
+.ar-nav .ar-nav-cv-alt { color: var(--ar-fg-3); }
+.ar-nav .ar-nav-cv-alt:hover { color: var(--ar-fg); }
+@media (max-width: 1099px) {
+  .ar-nav .ar-nav-cv-alt { display: none; }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .ar-nav-cv { display: none; }
+}
