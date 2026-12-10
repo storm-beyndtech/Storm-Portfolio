@@ -42,7 +42,7 @@ export const flagshipProjects: readonly Project[] = [
       "Behavioral risk infrastructure that turns funding-path tracing, market evidence, and uncertainty into an inspectable decision surface.",
     ownership: "Solo product, architecture, Go worker, frontend, data, API/MCP, bots, and operations.",
     proof: [
-      "42,000+ scans; 2,479 deployer profiles; 723 mapped deployer edges; 2,866 alerts",
+      "42,000+ scans; 2,400+ deployer profiles; 700+ mapped deployer edges; 2,800+ alerts",
       "Funding-path tracing, Atlas, and public Augury records",
       "Dashboard, API, MCP, Telegram, and Discord surfaces",
     ],

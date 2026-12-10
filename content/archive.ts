@@ -31,9 +31,9 @@ export const rugburn = {
   snapshotLabel: "Production snapshot",
   snapshot: [
     { value: "42,000+", label: "Scans" },
-    { value: "2,479", label: "Deployer profiles" },
-    { value: "723", label: "Edges" },
-    { value: "2,866", label: "Alerts" },
+    { value: "2,400+", label: "Deployer profiles" },
+    { value: "700+", label: "Edges" },
+    { value: "2,800+", label: "Alerts" },
   ],
   concerns: [
     "Funding topology reconstruction",

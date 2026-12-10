@@ -28,7 +28,7 @@ export const navigation = [
 ] as const
 export const evidence = [
   { value: "42,000+", label: "Forensic scans" },
-  { value: "2,479", label: "Deployer profiles" },
-  { value: "723", label: "Mapped deployer edges" },
-  { value: "2,866", label: "Alerts raised" },
+  { value: "2,400+", label: "Deployer profiles" },
+  { value: "700+", label: "Mapped deployer edges" },
+  { value: "2,800+", label: "Alerts raised" },
 ] as const

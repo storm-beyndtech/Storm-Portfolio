@@ -60,9 +60,9 @@ export const caseStudies: Record<string, CaseStudyData> = {
     ],
     metrics: [
       { value: "42,000+", label: "Scans", detail: "Production corpus" },
-      { value: "2,479", label: "Deployer profiles", detail: "Behavior and funding history" },
-      { value: "723", label: "Mapped edges", detail: "Funding relationships with provenance" },
-      { value: "2,866", label: "Alerts", detail: "API, MCP and bots", risk: true },
+      { value: "2,400+", label: "Deployer profiles", detail: "Behavior and funding history" },
+      { value: "700+", label: "Mapped edges", detail: "Funding relationships with provenance" },
+      { value: "2,800+", label: "Alerts", detail: "API, MCP and bots", risk: true },
     ],
     sections: [
       {
