@@ -1,6 +1,6 @@
 // Case study content for /work/*. Rendered by components/case/CaseStudy.tsx in the
 // archive design system. Every figure here is already published in content/archive.ts
-// or in the source repositories. No private case data, no identity or attribution claims.
+// or in the source repositories. No private case data, and no claims about who controls a wallet.
 
 import type { ClipId } from "./media"
 
@@ -99,7 +99,7 @@ export const caseStudies: Record<string, CaseStudyData> = {
             kind: "bullets",
             numbered: true,
             items: [
-              "Resolve the subject. Separate program infrastructure from the human-controlled identity the evidence supports.",
+              "Resolve the subject. Separate program infrastructure from the person or group the evidence supports.",
               "Reconstruct the funding path. Walk creator, deployer and early-buyer flows, keeping provider facts, on-chain evidence and inferred relationships distinguishable.",
               "Exclude shared rails. Exchange and provider infrastructure connects unrelated users; an edge is not coordination until it carries provenance and confidence.",
               "Check every figure against a second data source before it is published. A single provider is not a finding.",
