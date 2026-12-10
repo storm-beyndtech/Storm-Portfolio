@@ -4,8 +4,8 @@
 // already published somewhere Storm controls.
 
 export const cv = {
+  investigation: { label: "Investigator CV", href: "/Victor_Nwachukwu_Investigator_CV.pdf" },
   engineering: { label: "Engineering CV", href: "/Victor_Nwachukwu_Software_Engineer.pdf" },
-  investigation: { label: "Investigation CV", href: "/Victor_Nwachukwu_Investigator_CV.pdf" },
 } as const
 
 export const opening = {

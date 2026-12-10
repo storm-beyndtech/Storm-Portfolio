@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import ArrowIcon from "@/components/site/ArrowIcon"
+import { cv } from "@/content/archive"
 import { profile } from "@/content/profile"
 
 export const metadata: Metadata = {
@@ -36,7 +37,8 @@ export default function AboutPage() {
         <h2>Inspect the work, then inspect the résumé.</h2>
         <div className="inline-actions">
           <Link className="primary-button" href="/work">Selected work <ArrowIcon /></Link>
-          <a className="secondary-button" href={profile.resume} target="_blank" rel="noreferrer">Résumé <ArrowIcon /></a>
+          <a className="secondary-button" href={profile.resume} target="_blank" rel="noreferrer">{cv.investigation.label} <ArrowIcon /></a>
+          <a className="quiet-link" href={cv.engineering.href} target="_blank" rel="noreferrer">{cv.engineering.label}</a>
           <Link className="quiet-link" href="/contact?intent=role">Contact Victor</Link>
         </div>
       </section>

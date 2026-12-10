@@ -8,7 +8,7 @@ export const profile = {
   availability: "Available for remote on-chain investigation and engineering roles",
   location: "Port Harcourt, Nigeria · Remote / global",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "storm@beyndtech.com",
-  resume: "/Victor_Nwachukwu_Software_Engineer.pdf",
+  resume: "/Victor_Nwachukwu_Investigator_CV.pdf",
   links: {
     github: process.env.NEXT_PUBLIC_GITHUB_URL?.trim() || "https://github.com/storm-beyndtech",
     discord: process.env.NEXT_PUBLIC_DISCORD_URL?.trim() || "/contact?intent=other&channel=discord",

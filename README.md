@@ -22,7 +22,7 @@ The active public experience does not load Three.js or Framer Motion. Those pack
 - `/about` professional context
 - `/contact` context-aware contact form
 - `/elsewhere` writing, music, and visual work
-- `/Victor_Nwachukwu_Software_Engineer.pdf` direct résumé asset
+- `/Victor_Nwachukwu_Investigator_CV.pdf` default résumé asset (Engineering CV: `/Victor_Nwachukwu_Software_Engineer.pdf`)
 
 Legacy `/case-studies/*` routes redirect to the current canonical locations.
 
