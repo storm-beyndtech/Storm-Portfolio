@@ -27,7 +27,7 @@ export default function Systems() {
             <p className="ar-mono ar-muted">{rugburn.snapshotLabel}</p>
             <dl>
               {rugburn.snapshot.map((item) => (
-                <div key={item.label} className={`ar-reveal${item.label === "Alerts" ? " is-risk" : ""}`}>
+                <div key={item.label} className={item.label === "Alerts" ? "is-risk" : undefined}>
                   <dd className="ar-figure"><SlotStat value={item.value} /></dd>
                   <dt className="ar-mono">{item.label}</dt>
                 </div>

@@ -501,11 +501,14 @@ body { background: var(--ar-bg); color: var(--ar-fg); }
 /* Slot readout: each digit is a clipped column that rolls when the section
    enters view. The final value is the default state, so it survives SSR. */
 .ar-slot { display: inline-flex; align-items: flex-start; line-height: 1; }
-.ar-slot-row { display: inline-flex; align-items: flex-start; }
+/* the reels are decoration: copying a stat yields the hidden value, not 30 digits per column */
+.ar-slot-row { display: inline-flex; align-items: flex-start; user-select: none; }
 .ar-slot-window { display: inline-block; height: 1.08em; overflow: hidden; }
 .ar-slot-track { display: block; transform: translateY(var(--slot-end)); }
-.ar-slot-track > span { display: block; height: 1.08em; line-height: 1.08; }
-.ar-slot-sep { display: inline-block; margin-right: -0.16em; line-height: 1; }
+.ar-slot-track > span { display: block; height: 1.08em; line-height: 1.08; text-align: center; }
+/* same box and line height as a digit window so the comma shares the digits' baseline;
+   a narrow centered cell sits the comma evenly between two centered digit cells */
+.ar-slot-sep { display: inline-block; width: 0.3em; height: 1.08em; line-height: 1.08; text-align: center; overflow: visible; }
 .ar-slot.is-active .ar-slot-track {
   animation: ar-slot-roll 1.35s cubic-bezier(0.16, 0.84, 0.3, 1) both;
   animation-delay: var(--slot-delay);
